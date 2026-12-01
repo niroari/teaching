@@ -59,6 +59,16 @@ const ENGLISH_SECTIONS = [
     category: "מצגות"
   },
   {
+    slug: "opinion-writing",
+    title: "How to Write an Opinion",
+    desc: "מצגת לכיתה ח׳: איך מביעים דעה באנגלית, מנמקים אותה ומבנים פסקה לפי שיטת OREO.",
+    image: "/images/opinion-writing.jpg",
+    alt: "שתי עוגיות אוראו",
+    link: "/english/opinion-writing",
+    badge: "מצגת",
+    category: "מצגות"
+  },
+  {
     slug: "chat-masters",
     title: "Chat Masters",
     desc: "שיחה באנגלית עם דמות AI לבחירתכם, לתרגול שיחה יומיומית בקצב שלכם וללא לחץ.",

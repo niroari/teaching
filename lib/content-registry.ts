@@ -66,6 +66,7 @@ export const CONTENT_ITEMS: ContentItem[] = [
   { id: "english.adjectives", title: "שמות תואר (Adjectives)", subject: "english", kind: "presentation", path: "/english/adjectives" },
   { id: "english.simone-biles", title: "Simone Biles: Present Tenses", subject: "english", kind: "presentation", path: "/english/simone-biles" },
   { id: "english.past-simple", title: "עבר פשוט (Past Simple)", subject: "english", kind: "presentation", path: "/english/past-simple" },
+  { id: "english.opinion-writing", title: "How to Write an Opinion", subject: "english", kind: "presentation", path: "/english/opinion-writing" },
 
   // ── Shelach ──
   { id: "shelach.nofadam", title: "נופאדם", subject: "shelach", kind: "lesson", path: "/shelach/nofadam" },

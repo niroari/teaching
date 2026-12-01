@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Write an Opinion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* ---- Viewer ---- */
+html,body{margin:0;height:100%;background:#0f1424;overflow:hidden}
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;box-sizing:border-box;visibility:hidden}
+#deck>section.current{visibility:visible}
+#deck>section aside{display:none}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;font:14px/1 system-ui,sans-serif;color:#cfd6e6;opacity:0;transition:opacity .2s}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:inherit;border-radius:6px;height:32px;min-width:36px;padding:0 10px;font:inherit;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.16)}
+#count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#notes{position:absolute;left:16px;right:16px;bottom:56px;max-height:30%;overflow:auto;background:rgba(15,20,36,.94);color:#e3eaf7;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:12px 16px;font:16px/1.5 system-ui,sans-serif;display:none}
+body.show-notes #notes{display:block}
+/* ---- Deck styles (from the Claude Slides artifact) ---- */
+:root{--ink:#1F2A44;--paper:#FBF8F1;--soft:#4A5568;--red:#C0392B;--blue:#2563C9;--green:#1E7F52;--line:#E4DCCB;--card:#FFFDF9}
+section{padding:128px;background:#FBF8F1;color:#1F2A44;font-family:'Nunito Sans',Arial,sans-serif;display:flex;flex-direction:column;gap:40px}
+section.dark{background:#1F2A44;color:#FBF8F1}
+section.accent{background:#2563C9;color:#FBF8F1}
+h1,h2,h3{font-family:'Fredoka','Trebuchet MS',sans-serif;margin:0;font-weight:600;line-height:1.1}
+h1{font-size:120px}
+h2{font-size:72px}
+h3{font-size:36px}
+p{margin:0;font-size:36px;line-height:1.4}
+.eyebrow{font-size:28px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2563C9;margin-bottom:-24px}
+.dark .eyebrow{color:#9DBAF0}
+.accent .eyebrow{color:#DCE7FB}
+.lead{font-size:36px;color:#4A5568}
+.dark .lead,.accent .lead{color:#E3EAF7}
+.cover{justify-content:center}
+.cover .lead{font-size:48px}
+.tiles{display:flex;gap:24px;margin-top:16px}
+.tile{width:120px;height:120px;border-radius:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile.sm{width:96px;height:96px;border-radius:20px}
+.t-red{background:#C0392B}
+.t-blue{background:#2563C9}
+.t-green{background:#1E7F52}
+.tile p{font-family:'Fredoka','Trebuchet MS',sans-serif;font-size:72px;font-weight:600;color:#FBF8F1;line-height:1}
+.tile.sm p{font-size:48px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px}
+.card{background:#FFFDF9;border:3px solid #E4DCCB;border-radius:20px;padding:32px 40px;display:flex;flex-direction:column;gap:16px}
+.card h3{color:#2563C9}
+.card .big{font-weight:700}
+.lines{margin:0;padding-left:40px}
+.lines li{font-size:36px;line-height:1.5}
+.tip{background:#FBE6E2;border-left:8px solid #C0392B;border-radius:12px;padding:24px 32px}
+.rows{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:32px;background:#FFFDF9;border:3px solid #E4DCCB;border-radius:16px;padding:16px 32px}
+.row .answer{font-family:'Fredoka','Trebuchet MS',sans-serif;font-weight:600}
+.row .fact-word{color:#2563C9}
+.row .opinion-word{color:#C0392B}
+.signal{background:#1F2A44;border-radius:16px;padding:24px 32px}
+.signal p{color:#FBF8F1}
+.signal b{color:#F4C95D}
+.card.weak{border-color:#E4DCCB}
+.card.weak h3{color:#4A5568}
+.card.strong{border-color:#1E7F52;background:#EAF5EF}
+.card.strong h3{color:#1E7F52}
+.hl{color:#1E7F52;font-weight:700}
+.hl-weak{color:#C0392B;font-weight:700}
+.card .words{font-weight:700;font-size:36px;line-height:1.5}
+.oreo-rows{display:flex;flex-direction:column;gap:16px}
+.oreo-row{display:grid;grid-template-columns:96px 380px 1fr;gap:32px;align-items:center;background:#2A3757;border-radius:20px;padding:16px 32px 16px 16px}
+.oreo-row h3{color:#FBF8F1}
+.oreo-row .desc{font-size:28px;color:#C9D3E6}
+.oreo-row .ex{font-style:italic;color:#FBF8F1}
+.para{background:#FFFDF9;border:3px solid #E4DCCB;border-radius:20px;padding:40px}
+.para p{font-size:36px;line-height:1.55}
+.o{color:#C0392B;font-weight:700}
+.r{color:#2563C9;font-weight:700}
+.e{color:#1E7F52;font-weight:700}
+.c{color:#4A5568;font-style:italic}
+.fix-head{display:grid;grid-template-columns:1fr 64px 1fr;gap:24px;padding:0 32px}
+.fix-head p{font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}
+.fix-head .wrong-label{color:#C0392B}
+.fix-head .right-label{color:#1E7F52}
+.fix{display:grid;grid-template-columns:1fr 64px 1fr;gap:24px;align-items:center;background:#FFFDF9;border:3px solid #E4DCCB;border-radius:16px;padding:20px 32px}
+.fix .wrong{color:#C0392B;text-decoration:line-through}
+.fix .arrow{font-family:'Fredoka','Trebuchet MS',sans-serif;color:#4A5568;text-align:center}
+.fix .right{color:#1E7F52;font-weight:700}
+.accent .card{border-color:#1A4FA8}
+.accent .card h3{color:#2563C9}
+.accent .card li{color:#1F2A44}
+.fragment{opacity:0;transform:translateY(16px);transition:opacity 0.4s ease,transform 0.4s ease}
+.fragment.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark cover">
+<p class="eyebrow">8th Grade English · Writing</p>
+<h1>How to Write<br>an Opinion</h1>
+<p class="lead">Say it. Explain it. Show it.</p>
+<div class="tiles">
+<div class="tile t-red"><p>O</p></div>
+<div class="tile t-blue"><p>R</p></div>
+<div class="tile t-green"><p>E</p></div>
+<div class="tile t-red"><p>O</p></div>
+</div>
+<aside>Lesson goal: by the end, students can give an opinion with a reason and an example, and know the OREO structure well enough to write a paragraph at home.</aside>
+</section>
+<section id="warmup">
+<p class="eyebrow">Warm-up</p>
+<h2>Agree or Disagree?</h2>
+<p class="lead">Walk to the side you agree with. Be ready to say <b>why</b>.</p>
+<div class="grid2">
+<div class="card fragment"><p class="big">Summer vacation is too long.</p></div>
+<div class="card fragment"><p class="big">Phones should be allowed in class.</p></div>
+<div class="card fragment"><p class="big">Homework should be optional.</p></div>
+<div class="card fragment"><p class="big">Pizza is the best food in the world.</p></div>
+</div>
+<aside>About 7 minutes. Label one side of the room AGREE and the other DISAGREE. Click to show one statement at a time. After each one, ask one or two students from each side: “Why?” Write their opinion phrases on the board as they speak.</aside>
+</section>
+<section id="phrases">
+<p class="eyebrow">Useful language</p>
+<h2>How to Say Your Opinion</h2>
+<div class="cols2">
+<div class="card"><h3>Give your opinion</h3><ul class="lines"><li>I think that…</li><li>In my opinion…</li><li>I believe that…</li></ul></div>
+<div class="card"><h3>Agree or disagree</h3><ul class="lines"><li>I agree because…</li><li>I disagree because…</li><li>I’m not sure, because…</li></ul></div>
+</div>
+<div class="tip"><p><b>Careful:</b> Don’t say “According to me…” or “I am agree.” Say <b>“In my opinion…”</b> and <b>“I agree.”</b></p></div>
+<aside>Students copy these phrases. Point out the two Hebrew-to-English traps: “According to me” comes from לדעתי, and “I am agree” comes from אני מסכים.</aside>
+</section>
+<section id="fact-opinion">
+<p class="eyebrow">Think</p>
+<h2>Fact or Opinion?</h2>
+<div class="rows">
+<div class="row"><p>Eilat is in the south of Israel.</p><p class="answer fact-word fragment">Fact</p></div>
+<div class="row"><p>Eilat is the best place for a vacation.</p><p class="answer opinion-word fragment">Opinion</p></div>
+<div class="row"><p>Most students in our class have a phone.</p><p class="answer fact-word fragment">Fact</p></div>
+<div class="row"><p>Students should not use phones at school.</p><p class="answer opinion-word fragment">Opinion</p></div>
+</div>
+<div class="signal fragment"><p><b>Opinion words:</b> best · worst · should · better · too · I think</p></div>
+<aside>About 6 minutes. Students call out FACT or OPINION, then click to reveal each answer. A fact can be checked; an opinion is what someone thinks. Last click shows the opinion signal words.</aside>
+</section>
+<section id="reasons">
+<p class="eyebrow">Think</p>
+<h2>Weak Reason or Strong Reason?</h2>
+<div class="cols2">
+<div class="card weak"><h3>Weak reason</h3><p>School should start later <span class="hl-weak">because it’s good.</span></p></div>
+<div class="card strong fragment"><h3>Strong reason</h3><p>School should start later <span class="hl">because teenagers need more sleep.</span></p></div>
+</div>
+<p class="lead">A strong reason explains <b>why</b>. “It’s good” or “it’s fun” is not a reason.</p>
+<aside>About 5 minutes. Show the weak reason first and ask: is this convincing? Why not? Click to show the strong reason. Ask students to make one more strong reason for the same opinion.</aside>
+</section>
+<section id="linking">
+<p class="eyebrow">Useful language</p>
+<h2>Linking Words</h2>
+<div class="grid4">
+<div class="card"><h3>To give a reason</h3><p class="words">because<br>so</p></div>
+<div class="card"><h3>To add more</h3><p class="words">first<br>second<br>also</p></div>
+<div class="card"><h3>To show</h3><p class="words">for example<br>for instance</p></div>
+<div class="card"><h3>To finish</h3><p class="words">that is why<br>in conclusion</p></div>
+</div>
+<p class="lead">Copy these into your notebook. You will use them in your homework.</p>
+<aside>Students copy the linking words. Quick check: ask a student to say one full sentence with “because” and another with “for example”.</aside>
+</section>
+<section id="oreo" class="dark">
+<p class="eyebrow">The structure</p>
+<h2>The OREO Paragraph</h2>
+<div class="oreo-rows">
+<div class="oreo-row fragment"><div class="tile sm t-red"><p>O</p></div><div><h3>Opinion</h3><p class="desc">Say what you think.</p></div><p class="ex">I think that school should start later</p></div>
+<div class="oreo-row fragment"><div class="tile sm t-blue"><p>R</p></div><div><h3>Reason</h3><p class="desc">Say why. Use “because”.</p></div><p class="ex">because students are tired in the morning.</p></div>
+<div class="oreo-row fragment"><div class="tile sm t-green"><p>E</p></div><div><h3>Example</h3><p class="desc">Show it with a real example.</p></div><p class="ex">For example, many students fall asleep in first period.</p></div>
+<div class="oreo-row fragment"><div class="tile sm t-red"><p>O</p></div><div><h3>Opinion again</h3><p class="desc">Repeat your opinion at the end.</p></div><p class="ex">That is why I believe school should start at 9:00.</p></div>
+</div>
+<aside>Click to build the paragraph one part at a time. Read the full paragraph aloud at the end. Stronger students can add a second reason and a counter-argument: “Some people say…, but…”.</aside>
+</section>
+<section id="find-oreo">
+<p class="eyebrow">Your turn</p>
+<h2>Find the OREO</h2>
+<p class="lead">Mark the <b class="o">Opinion</b>, the <b class="r">Reasons</b> and the <b class="e">Example</b>.</p>
+<div class="para"><p>In my opinion, students should not have homework every day. First, students are busy after school. Many of them have sports, music lessons, or youth movement activities. Second, students need time to rest and see their friends. For example, my friend Noa often does homework until 10 at night, and she is always tired the next day. Some people say homework helps us practice, but we already practice a lot in class. That is why I believe homework should be only two or three times a week.</p></div>
+<aside>About 6 minutes. Students copy or get a printout and mark the parts in pairs. Ask: which sentence is the “Some people say…” sentence? That is a counter-argument, a bonus for strong writers.</aside>
+</section>
+<section id="oreo-answer">
+<p class="eyebrow">Check</p>
+<h2>The OREO, Colored</h2>
+<p class="lead"><b class="o">Opinion</b> · <b class="r">Reasons</b> · <b class="e">Example</b> · <i class="c">Counter-argument (bonus)</i></p>
+<div class="para"><p><span class="o">In my opinion, students should not have homework every day.</span> <span class="r">First, students are busy after school.</span> Many of them have sports, music lessons, or youth movement activities. <span class="r">Second, students need time to rest and see their friends.</span> <span class="e">For example, my friend Noa often does homework until 10 at night, and she is always tired the next day.</span> <span class="c">Some people say homework helps us practice, but we already practice a lot in class.</span> <span class="o">That is why I believe homework should be only two or three times a week.</span></p></div>
+<aside>Go over the answers. Point out that the paragraph starts AND ends with the opinion, and that “first” and “second” help the reader follow the reasons.</aside>
+</section>
+<section id="mistakes">
+<p class="eyebrow">Practice</p>
+<h2>Fix the Mistake</h2>
+<div class="rows">
+<div class="fix-head"><p class="wrong-label">Wrong</p><p></p><p class="right-label">Right</p></div>
+<div class="fix"><p class="wrong">According to me, uniforms are bad.</p><p class="arrow">→</p><p class="right fragment">In my opinion, uniforms are bad.</p></div>
+<div class="fix"><p class="wrong">I think that is good idea.</p><p class="arrow">→</p><p class="right fragment">I think it is a good idea.</p></div>
+<div class="fix"><p class="wrong">Students is tired in the morning.</p><p class="arrow">→</p><p class="right fragment">Students are tired in the morning.</p></div>
+<div class="fix"><p class="wrong">I am agree with you.</p><p class="arrow">→</p><p class="right fragment">I agree with you.</p></div>
+</div>
+<aside>About 5 minutes. Pairs fix each sentence, then click to reveal. These mistakes come from Hebrew: no “a”, often no “it”, no “is/are” in the present, and “אני מסכים” translated word for word.</aside>
+</section>
+<section id="homework" class="accent">
+<p class="eyebrow">Homework · Due [date]</p>
+<h2>Write Your Own Opinion</h2>
+<p class="lead">Write one OREO paragraph (80–120 words). Choose <b>one</b> topic.</p>
+<div class="cols2">
+<div class="card"><h3>Topics</h3><ol class="lines"><li>Should phones be allowed in class?</li><li>Should students wear uniforms?</li><li>Should school start later?</li><li>Are video games good for teens?</li><li>City or small town: which is better?</li></ol></div>
+<div class="card"><h3>Before you hand it in</h3><ul class="lines"><li>My opinion is in the first sentence</li><li>I used “because”</li><li>I gave an example</li><li>My last sentence repeats my opinion</li><li>Capital letters and full stops</li></ul></div>
+</div>
+<aside>About 10 minutes. Hand out the homework sheet. Students choose a topic and fill in the OREO planning boxes in class, notes only. Walk around and check each student has a clear opinion and one real reason. Weaker students: 60–80 words, one reason. Stronger students: two reasons plus “Some people say…, but…”.</aside>
+</section>
+</div></div>
+<div id="notes" dir="ltr"></div>
+<div id="bar">
+<button id="prev" aria-label="Previous">&#8592;</button>
+<span id="count"></span>
+<button id="next" aria-label="Next">&#8594;</button>
+<button id="notesBtn" aria-label="Speaker notes" title="Speaker notes (N)">Notes</button>
+</div>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope>section'));
+  var count=document.getElementById('count'),notes=document.getElementById('notes');
+  var i=0;
+  var m=/^#(\d+)$/.exec(location.hash); if(m) i=Math.min(slides.length-1,Math.max(0,+m[1]-1));
+  function frags(s){return [].slice.call(s.querySelectorAll('.fragment'));}
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+s+')';}
+  function show(n,atEnd){
+    i=n;
+    slides.forEach(function(s,k){s.classList.toggle('current',k===i);});
+    frags(slides[i]).forEach(function(f){f.classList.toggle('visible',!!atEnd);});
+    count.textContent=(i+1)+' / '+slides.length;
+    var a=slides[i].querySelector('aside'); notes.textContent=a?a.textContent:'';
+    history.replaceState(null,'','#'+(i+1));
+    try{parent.postMessage({type:'deck-slide',index:i,total:slides.length},location.origin);}catch(e){}
+  }
+  function next(){
+    var hidden=frags(slides[i]).filter(function(f){return !f.classList.contains('visible');});
+    if(hidden.length){hidden[0].classList.add('visible');return;}
+    if(i<slides.length-1) show(i+1,false);
+  }
+  function prev(){
+    var shown=frags(slides[i]).filter(function(f){return f.classList.contains('visible');});
+    if(shown.length){shown[shown.length-1].classList.remove('visible');return;}
+    if(i>0) show(i-1,true);
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){show(0,false);}
+    else if(k==='End'){show(slides.length-1,true);}
+    else if(k==='n'||k==='N'){document.body.classList.toggle('show-notes');}
+  });
+  document.getElementById('stage').addEventListener('click',function(e){
+    if(e.clientX<innerWidth/3) prev(); else next();
+  });
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('notesBtn').onclick=function(){document.body.classList.toggle('show-notes');};
+  addEventListener('resize',fit); fit(); show(i,false);
+})();
+</script>
+</body>
+</html>

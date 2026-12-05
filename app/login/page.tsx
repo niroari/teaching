@@ -7,13 +7,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   updateProfile
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/lib/context/AuthContext";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import SiteFooter from "@/components/site/SiteFooter";
-import { LogIn, UserPlus, Mail, Lock, User, ArrowRight, Sparkles } from "lucide-react";
+import { LogIn, UserPlus, Mail, Lock, User, ArrowRight, KeyRound } from "lucide-react";
 
 function LoginContent() {
   const router = useRouter();
@@ -29,12 +30,64 @@ function LoginContent() {
   }, [user, authLoading, router, searchParams]);
 
   // UI state
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const switchMode = (next: "signin" | "signup" | "reset") => {
+    setMode(next);
+    setError("");
+    setNotice("");
+  };
+
+  const handleResetSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setNotice("");
+
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setError("אנא הזינו את כתובת האימייל שאיתה נרשמתם.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      try {
+        // After choosing a new password, the student gets a button back to this page.
+        await sendPasswordResetEmail(auth, trimmed, { url: `${window.location.origin}/login` });
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        // A host not on Firebase's authorized-domain list can't be the return link: send without it.
+        if (code === "auth/unauthorized-continue-uri" || code === "auth/invalid-continue-uri") {
+          await sendPasswordResetEmail(auth, trimmed);
+        } else {
+          throw err;
+        }
+      }
+      setNotice(
+        "אם הכתובת רשומה באתר, נשלח אליה קישור לבחירת סיסמה חדשה. בדקו את תיבת הדואר (וגם את תיקיית הספאם), לחצו על הקישור ובחרו סיסמה חדשה."
+      );
+    } catch (err) {
+      console.error("Password reset error:", err);
+      const code = (err as { code?: string }).code;
+      if (code === "auth/invalid-email") {
+        setError("כתובת האימייל אינה תקינה.");
+      } else if (code === "auth/user-not-found") {
+        setError("לא מצאנו חשבון עם כתובת האימייל הזו. אולי נרשמתם עם Google או עם כתובת אחרת?");
+      } else if (code === "auth/too-many-requests") {
+        setError("נשלחו יותר מדי בקשות. נסו שוב בעוד כמה דקות.");
+      } else {
+        setError("שליחת הקישור נכשלה. נסו שוב מאוחר יותר.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -145,9 +198,21 @@ function LoginContent() {
         {/* Auth Box */}
         <div className="rounded-lg border border-line bg-card p-6 md:p-8 space-y-6">
           {/* Mode Tabs */}
+          {mode === "reset" ? (
+            <div className="space-y-1 text-right">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
+                <KeyRound className="w-5 h-5 text-fg-muted" strokeWidth={1.75} />
+                <span>איפוס סיסמה</span>
+              </h2>
+              <p className="text-sm text-fg-muted">
+                הזינו את כתובת האימייל שאיתה נרשמתם, ונשלח אליה קישור לבחירת סיסמה חדשה.
+              </p>
+            </div>
+          ) : (
           <div className="grid grid-cols-2 gap-1 rounded-lg border border-line bg-subtle p-1">
             <button
-              onClick={() => { setMode("signin"); setError(""); }}
+              type="button"
+              onClick={() => switchMode("signin")}
               className={`py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 mode === "signin"
                   ? "bg-card text-fg shadow-sm"
@@ -157,7 +222,8 @@ function LoginContent() {
               התחברות
             </button>
             <button
-              onClick={() => { setMode("signup"); setError(""); }}
+              type="button"
+              onClick={() => switchMode("signup")}
               className={`py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                 mode === "signup"
                   ? "bg-card text-fg shadow-sm"
@@ -167,9 +233,10 @@ function LoginContent() {
               הרשמה
             </button>
           </div>
+          )}
 
           {/* Form */}
-          <form onSubmit={handleEmailSubmit} className="space-y-4 text-right">
+          <form onSubmit={mode === "reset" ? handleResetSubmit : handleEmailSubmit} className="space-y-4 text-right">
             {mode === "signup" && (
               <div className="space-y-1.5">
                 <label className="text-sm text-fg-muted font-semibold block">שם מלא</label>
@@ -211,8 +278,20 @@ function LoginContent() {
               </div>
             </div>
 
+            {mode !== "reset" && (
             <div className="space-y-1.5">
-              <label className="text-sm text-fg-muted font-semibold block">סיסמה</label>
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="password" className="text-sm text-fg-muted font-semibold block">סיסמה</label>
+                {mode === "signin" && (
+                  <button
+                    type="button"
+                    onClick={() => switchMode("reset")}
+                    className="text-sm font-medium text-accent hover:underline cursor-pointer"
+                  >
+                    שכחתי סיסמה
+                  </button>
+                )}
+              </div>
               <div className="relative flex items-center">
                 <span className="absolute right-3 text-fg-muted">
                   <Lock className="w-4 h-4" />
@@ -230,10 +309,17 @@ function LoginContent() {
                 />
               </div>
             </div>
+            )}
 
             {error && (
               <div className="text-sm text-danger font-medium bg-danger-soft border border-transparent p-2.5 rounded-md">
                 {error}
+              </div>
+            )}
+
+            {notice && (
+              <div role="status" className="text-sm text-success font-medium bg-success-soft p-2.5 rounded-md">
+                {notice}
               </div>
             )}
 
@@ -244,6 +330,11 @@ function LoginContent() {
             >
               {loading ? (
                 <span>טוען…</span>
+              ) : mode === "reset" ? (
+                <>
+                  <Mail className="w-4 h-4" strokeWidth={1.75} />
+                  <span>שלחו לי קישור לאיפוס</span>
+                </>
               ) : mode === "signin" ? (
                 <>
                   <LogIn className="w-4 h-4" />
@@ -258,6 +349,16 @@ function LoginContent() {
             </button>
           </form>
 
+          {mode === "reset" ? (
+            <button
+              type="button"
+              onClick={() => switchMode("signin")}
+              className="w-full text-sm font-medium text-fg-muted hover:text-fg cursor-pointer"
+            >
+              חזרה להתחברות
+            </button>
+          ) : (
+          <>
           {/* Divider */}
           <div className="relative flex py-2 items-center">
             <div className="flex-grow border-t border-line"></div>
@@ -292,6 +393,8 @@ function LoginContent() {
             </svg>
             <span>התחברות עם Google</span>
           </button>
+          </>
+          )}
         </div>
 
       </div>

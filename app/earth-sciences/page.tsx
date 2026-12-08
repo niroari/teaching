@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import ActivityBar from "@/components/site/ActivityBar";
 import SiteFooter from "@/components/site/SiteFooter";
+import FeaturedAssignments from "@/components/site/FeaturedAssignment";
 import { 
   Globe, 
   Search, 
@@ -281,6 +282,9 @@ export default function EarthSciencesHubPage() {
             האתר מהווה כלי עזר דיגיטלי להעברת שיעורים בכיתה, הקרנת מצגות, לומדות אינטראקטיביות ומטלות בית לתלמידים.
           </p>
         </div>
+
+        {/* Assignments due soon */}
+        <FeaturedAssignments subject="earth" className="mb-8" />
 
         {/* Search, Class Selection, and Unit filters */}
         <div className="space-y-4 mb-8">

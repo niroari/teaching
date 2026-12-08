@@ -3,6 +3,7 @@
 import React from "react";
 import { Lock } from "lucide-react";
 import PageShell from "@/components/site/PageShell";
+import FeaturedAssignments from "@/components/site/FeaturedAssignment";
 import { EmptyState, LinkCard, Spinner } from "@/components/site/ui";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 import { CONTENT_ITEMS, Subject } from "@/lib/content-registry";
@@ -69,6 +70,9 @@ export default function PortalHomePage() {
           שיעורים, מצגות, משימות ומשחקי כיתה במקום אחד. בחרו תחום כדי להתחיל.
         </p>
       </div>
+
+      {/* Assignments due soon */}
+      <FeaturedAssignments className="mb-10 sm:mb-12" />
 
       {/* Subjects Grid */}
       {loading ? (

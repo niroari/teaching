@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Sparkles, XCircle } from "lucide-react";
 import {
   AGE_KEY,
@@ -28,17 +28,45 @@ export interface FieldApi {
 
 const textareaBase = "w-full rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed outline-none transition-colors resize-y";
 
+// Answers must be typed by the students: pasting or dropping text into an
+// answer box is blocked, with a short note explaining why. This stops the
+// ordinary copy-paste, not a determined workaround.
+function useNoPaste() {
+  const [shown, setShown] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+  const block = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    setShown(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setShown(false), 4000);
+  };
+  const notice = shown ? (
+    <p role="alert" className="mt-1 text-xs font-medium text-warning">
+      אי אפשר להדביק טקסט בעבודה. כתבו את התשובה במילים שלכם.
+    </p>
+  ) : null;
+  return { fieldProps: { onPaste: block, onDrop: block }, notice };
+}
+
 export function AnswerText({ api, k, rows = 3, placeholder }: { api: FieldApi; k: string; rows?: number; placeholder?: string }) {
+  const { fieldProps, notice } = useNoPaste();
   return (
-    <textarea
-      dir="rtl"
-      rows={rows}
-      value={api.answers[k] ?? ""}
-      disabled={api.locked}
-      placeholder={placeholder ?? "כתבו כאן את התשובה..."}
-      onChange={(e) => api.setAnswer(k, e.target.value)}
-      className={`${textareaBase} ${api.theme.input} disabled:opacity-80`}
-    />
+    <div>
+      <textarea
+        dir="rtl"
+        rows={rows}
+        value={api.answers[k] ?? ""}
+        disabled={api.locked}
+        placeholder={placeholder ?? "כתבו כאן את התשובה..."}
+        onChange={(e) => api.setAnswer(k, e.target.value)}
+        {...fieldProps}
+        className={`${textareaBase} ${api.theme.input} disabled:opacity-80`}
+      />
+      {notice}
+    </div>
   );
 }
 
@@ -65,6 +93,7 @@ export function NumericCheck({
   // A saved result only counts while the box still holds the value that was checked.
   const status = saved && saved.value === current ? (saved.correct ? "correct" : "wrong") : null;
   const t = api.theme;
+  const { fieldProps, notice } = useNoPaste();
 
   const onCheck = async () => {
     setBusy(true);
@@ -91,6 +120,7 @@ export function NumericCheck({
               value={api.answers[ageKey] ?? ""}
               disabled={api.locked}
               onChange={(e) => api.setAnswer(ageKey, e.target.value)}
+              {...fieldProps}
               className={`w-16 rounded-lg border px-2 py-1.5 text-sm text-center outline-none ${t.input}`}
             />
           </label>
@@ -103,6 +133,7 @@ export function NumericCheck({
             value={current}
             disabled={api.locked}
             onChange={(e) => api.setAnswer(k, e.target.value)}
+            {...fieldProps}
             className={`w-32 rounded-lg border px-2 py-1.5 text-sm text-center outline-none ${t.input}`}
           />
           {unit && <span className={t.muted}>{unit}</span>}
@@ -131,20 +162,26 @@ export function NumericCheck({
         {saved && saved.attempts > 0 && <span className={`text-[11px] ${t.muted}`}>ניסיונות: {saved.attempts}</span>}
       </div>
       {hint && <p className={`text-xs ${status === "correct" ? "text-emerald-500" : t.muted}`}>{hint}</p>}
+      {notice}
     </div>
   );
 }
 
 function CellInput({ api, k }: { api: FieldApi; k: string }) {
+  const { fieldProps, notice } = useNoPaste();
   return (
-    <textarea
-      dir="rtl"
-      rows={2}
-      value={api.answers[k] ?? ""}
-      disabled={api.locked}
-      onChange={(e) => api.setAnswer(k, e.target.value)}
-      className={`w-full min-w-[140px] rounded-lg border px-2 py-1.5 text-xs leading-relaxed outline-none resize-y ${api.theme.input}`}
-    />
+    <>
+      <textarea
+        dir="rtl"
+        rows={2}
+        value={api.answers[k] ?? ""}
+        disabled={api.locked}
+        onChange={(e) => api.setAnswer(k, e.target.value)}
+        {...fieldProps}
+        className={`w-full min-w-[140px] rounded-lg border px-2 py-1.5 text-xs leading-relaxed outline-none resize-y ${api.theme.input}`}
+      />
+      {notice}
+    </>
   );
 }
 

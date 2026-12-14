@@ -216,7 +216,10 @@ export default function MissionDashboardView({
     // No names or emails leave the dashboard: graders see the work only.
     const anonymize = (t: MissionTeam) => {
       const names = new Map(t.members.map((m, i) => [m.name, i === 0 ? "תלמיד א'" : "תלמיד ב'"]));
-      return Object.fromEntries(Object.entries(t.stageOwners ?? {}).map(([s, name]) => [s, names.get(name) ?? "אחד מבני הזוג"]));
+      // "שנינו יחד" is a choice in the stage-owner select, not a name: pass it through as is.
+      return Object.fromEntries(
+        Object.entries(t.stageOwners ?? {}).map(([s, name]) => [s, name === "שנינו יחד" ? name : names.get(name) ?? "אחד מבני הזוג"]),
+      );
     };
     const payload = {
       kind: "mission-export",
@@ -225,6 +228,7 @@ export default function MissionDashboardView({
       teams: submitted.map((t) => ({
         id: t.id,
         destinationId: t.destinationId,
+        memberCount: t.members.length,
         answers: t.answers ?? {},
         checks: t.checks ?? {},
         termsChecked: t.termsChecked ?? [],

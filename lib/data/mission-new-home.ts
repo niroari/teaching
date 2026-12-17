@@ -200,6 +200,8 @@ export interface Question {
   challenge?: boolean;
   // For "check" questions: the label shown next to the numeric answer box.
   valueLabel?: string;
+  // "check" questions that also ask for a concept: the label of its own answer box.
+  conceptLabel?: string;
   // Calculation questions: small numbered steps, written for the team's own destination.
   steps?: (d: Destination) => string[];
   // A worked example on a place that is not one of the destinations.
@@ -353,6 +355,7 @@ export const STAGES: Stage[] = [
             ],
             example: () => ["דוגמה: הכבידה בירח היא 0.17.", "50 × 0.17 = 8.5 ק\"ג. על הירח מרגישים קלים מאוד!"],
             valueLabel: "מה יראה המשקל",
+            conceptLabel: "כוח הכבידה תלוי בשני דברים:",
           },
           {
             id: "s2q9",
@@ -396,6 +399,7 @@ export const STAGES: Stage[] = [
             ],
             example: () => ["דוגמה: בת 13, ושנה בנוגה היא 225 ימים.", "13 × 365 = 4,745 ימים.", "4,745 ÷ 225 = 21. היא בת 21 בשנים של נוגה!"],
             valueLabel: "הגיל שלכם בשנים של היעד",
+            conceptLabel: "התנועה שקובעת את אורך השנה:",
           },
           {
             id: "s3q5",
@@ -598,6 +602,7 @@ export const ALL_QUESTIONS: Question[] = STAGES.flatMap((s) => s.sections.flatMa
 // Tables and score tables use one key per cell so Firestore never stores nested arrays.
 export const cellKey = (qid: string, r: number, c: number) => `${qid}__r${r}c${c}`;
 export const valueKey = (qid: string) => `${qid}__value`;
+export const conceptKey = (qid: string) => `${qid}__concept`;
 export const AGE_KEY = "s3q3__age";
 export const SOURCES_KEY = "sources";
 export const blankKey = (id: "blank1" | "blank2") => `${id}__value`;
@@ -638,7 +643,12 @@ export function requiredKeys(q: Question): string[] {
       return keys;
     }
     case "check":
-      return q.check === "age" ? [q.id, valueKey(q.id), AGE_KEY] : [q.id, valueKey(q.id)];
+      return [
+        q.id,
+        valueKey(q.id),
+        ...(q.check === "age" ? [AGE_KEY] : []),
+        ...(q.conceptLabel ? [conceptKey(q.id)] : []),
+      ];
     case "drawing":
       return [];
     default:

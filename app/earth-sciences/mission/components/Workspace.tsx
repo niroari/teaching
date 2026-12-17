@@ -14,6 +14,7 @@ import {
   SOURCES_KEY,
   STAGES,
   blankKey,
+  conceptKey,
   getDestination,
   isFilled,
   requiredKeys,
@@ -173,11 +174,13 @@ export default function Workspace({ team, theme: t, onLeave }: Props) {
       ...STAGES.map((s) => s.sections.flatMap((sec) => sec.questions.flatMap(requiredKeys))),
       [SOURCES_KEY],
     ];
-    return stepKeys.map((keys) => ({
-      total: keys.length,
-      done: keys.filter((k) => isFilled(answers[k])).length,
-    }));
-  }, [answers]);
+    // Works submitted before the concept boxes existed should not look incomplete.
+    const optional = new Set(locked ? ALL_QUESTIONS.filter((q) => q.conceptLabel).map((q) => conceptKey(q.id)) : []);
+    return stepKeys.map((all) => {
+      const keys = all.filter((k) => !optional.has(k) || isFilled(answers[k]));
+      return { total: keys.length, done: keys.filter((k) => isFilled(answers[k])).length };
+    });
+  }, [answers, locked]);
 
   const missing = progress.slice(0, 6).map((p, i) => ({ step: i, label: STEP_LABELS[i], count: p.total - p.done }));
   const missingDrawings = ALL_QUESTIONS.filter((q) => q.kind === "drawing" && !team.drawings?.[q.id]).length;

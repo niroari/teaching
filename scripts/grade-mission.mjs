@@ -20,7 +20,7 @@ process.removeAllListeners("warning");
 
 const data = await import("../lib/data/mission-new-home.ts");
 const key = await import("../lib/mission/answer-key.ts");
-const { RUBRIC, BONUS_MAX, STAGES, DESTINATIONS, TERM_GROUPS, cellKey, valueKey, blankKey, AGE_KEY, SOURCES_KEY, BLANK_SOURCE_KEY } = data;
+const { RUBRIC, BONUS_MAX, STAGES, DESTINATIONS, TERM_GROUPS, cellKey, valueKey, conceptKey, blankKey, AGE_KEY, SOURCES_KEY, BLANK_SOURCE_KEY } = data;
 const { ANSWER_KEY, QUESTION_NOTES } = key;
 
 const STAGE_IDS = STAGES.map((s) => s.id);
@@ -124,6 +124,10 @@ function questionBlock(team, q) {
       out.push(`> **${row}** — ${cells}`);
     });
   } else {
+    if (q.conceptLabel) {
+      const v = a[conceptKey(q.id)];
+      out.push(`${q.conceptLabel} ${v?.trim() ? `\n${quote(v)}` : "(התיבה ריקה. ייתכן שהתשובה כתובה בדרך החישוב שלמטה, ואז היא נחשבת)"}`);
+    }
     if (q.kind === "check" && q.check) {
       if (q.check === "age") out.push(`גיל שהתלמידים כתבו: ${show(a[AGE_KEY])}`);
       out.push(`תשובה מספרית (${q.valueLabel ?? "ערך"}): ${show(a[valueKey(q.id)])}`);

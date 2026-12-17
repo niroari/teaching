@@ -20,6 +20,7 @@ import {
 import { dbFirestore } from "@/lib/firebase";
 import {
   AGE_KEY,
+  conceptKey,
   BLANK_SOURCE_KEY,
   BONUS_MAX,
   RUBRIC,
@@ -89,6 +90,7 @@ const DEMO_TEAM: MissionTeam = {
     s1q1: "מערכת כדור הארץ היא כל החלקים של כדור הארץ שקשורים זה לזה...",
     [valueKey("s2q6")]: "38",
     s2q6: "55,000,000 ÷ 60,000 = 917 שעות, ÷ 24 = 38 ימים.",
+    [conceptKey("s2q8")]: "במסה ובמרחק",
     [valueKey("s2q8")]: "19",
     s3q5: "העונות לא נגרמות מהמרחק אלא מנטיית ציר הסיבוב...",
     [SOURCES_KEY]: "נאס״א – https://science.nasa.gov/mars/",
@@ -416,6 +418,12 @@ export default function MissionDashboardView({
           </div>
         ) : (
           <>
+            {q.conceptLabel && (
+              <p className="text-sm whitespace-pre-wrap">
+                <b>{q.conceptLabel}</b>{" "}
+                {a[conceptKey(q.id)] || <span className={textMuted}>התיבה ריקה (בעבודות ישנות התשובה בדרך החישוב)</span>}
+              </p>
+            )}
             {q.kind === "check" && q.check && (
               <div className="flex flex-wrap items-center gap-3 text-sm">
                 {q.check === "age" && <span>גיל: {a[AGE_KEY] || "—"}</span>}

@@ -5,6 +5,8 @@ import { CheckCircle2, Loader2, Sparkles, XCircle } from "lucide-react";
 import {
   AGE_KEY,
   cellKey,
+  conceptKey,
+  isFilled,
   valueKey,
   type CheckId,
   type Destination,
@@ -218,6 +220,13 @@ export default function QuestionField({ q, number, api }: { q: Question; number:
                 <li key={s}>{s}</li>
               ))}
             </ul>
+          )}
+          {/* Teams that submitted before this box existed wrote the answer in the main box. */}
+          {q.conceptLabel && (!api.locked || isFilled(api.answers[conceptKey(q.id)])) && (
+            <label className="block space-y-1.5 py-1">
+              <span className={`block text-sm font-semibold ${t.title}`}>{q.conceptLabel}</span>
+              <AnswerText api={api} k={conceptKey(q.id)} rows={2} />
+            </label>
           )}
           {q.steps && (
             <ol className="space-y-1.5 pt-1">

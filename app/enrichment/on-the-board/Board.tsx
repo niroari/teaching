@@ -7,6 +7,7 @@ import { useVisibility } from "@/lib/context/VisibilityContext";
 import { useHistorySteps } from "@/lib/hooks/useHistorySteps";
 import { useStoredValue } from "@/lib/hooks/useStoredValue";
 import Mark from "./Mark";
+import { useLessonBase } from "./useLessonBase";
 import { CATEGORIES, type Line, type Sentence } from "./sentences";
 import { NOTE_QUESTIONS, SCREENS, SITUATIONS, STORY, STORY_QUESTIONS, type Screen } from "./screens";
 import styles from "./board.module.css";
@@ -17,6 +18,7 @@ const OWN_SENTENCE_KEY = "teaching-site-on-the-board-sentence";
 export default function Board() {
   const { params, go } = useHistorySteps();
   const { bypass: teacher } = useVisibility();
+  const { shared, base } = useLessonBase();
   const step = Math.min(LAST_STEP, Math.max(0, Math.trunc(Number(params.get("step"))) || 0));
   // Everything the class has marked, kept while moving back and forth.
   const [marks, setMarks] = useState<ReadonlySet<string>>(new Set());
@@ -63,8 +65,8 @@ export default function Board() {
   return (
     <div dir="rtl" className={styles.board}>
       <nav className={styles.bar} aria-label="ניווט במצגת">
-        <Link href="/enrichment">חזרה להעשרה</Link>
-        {teacher && step === 0 && <Link href="/enrichment/on-the-board/teacher">דף למורה</Link>}
+        {!shared && <Link href="/enrichment">חזרה להעשרה</Link>}
+        {(teacher || shared) && step === 0 && <Link href={`${base}/teacher`}>דף למורה</Link>}
         <span className={styles.steps}>
           <button type="button" onClick={() => move(-1)} disabled={step === 0}>
             הקודם

@@ -5,13 +5,15 @@ import { Lock } from "lucide-react";
 import { EmptyState } from "@/components/site/ui";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 import PaperBar from "../PaperBar";
+import { useLessonBase } from "../useLessonBase";
 import styles from "../paper.module.css";
-import { AFTER, BEFORE, OBJECTIONS, SORTING_NOTES, STAGES } from "./guide";
+import { AFTER, BEFORE, OBJECTIONS, OPENING_WORDS, SORTING_NOTES, STAGES } from "./guide";
 
 export default function TeacherPage() {
   const { bypass } = useVisibility();
+  const { shared, base } = useLessonBase();
 
-  if (!bypass) {
+  if (!bypass && !shared) {
     return (
       <div dir="rtl" className={styles.desk}>
         <PaperBar />
@@ -23,7 +25,7 @@ export default function TeacherPage() {
   return (
     <div dir="rtl" className={styles.desk}>
       <PaperBar>
-        <Link href="/enrichment/on-the-board/print">דפים לתלמידים</Link>
+        <Link href={`${base}/print`}>דפים לתלמידים</Link>
       </PaperBar>
       <article className={`${styles.sheet} ${styles.guide}`}>
         <h1>מה בעצם כתוב על הלוח?</h1>
@@ -40,18 +42,21 @@ export default function TeacherPage() {
         </ul>
 
         <h2>השיעור</h2>
-        {STAGES.map((stage) => (
+        {STAGES.map((stage, i) => {
+          const say = i === 0 ? OPENING_WORDS[shared ? "shared" : "own"] : stage.say;
+          return (
           <section key={stage.title} className={styles.stage}>
             <p className={styles.minutes}>{stage.minutes}</p>
             <div>
               <h3>{stage.title}</h3>
-              {stage.say && <p className={styles.say}>״{stage.say}״</p>}
+              {say && <p className={styles.say}>״{say}״</p>}
               {stage.notes.map((n) => (
                 <p key={n}>{n}</p>
               ))}
             </div>
           </section>
-        ))}
+          );
+        })}
 
         <h2>כיוונים למיון</h2>
         <dl className={styles.pairs}>

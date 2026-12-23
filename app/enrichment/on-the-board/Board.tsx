@@ -66,7 +66,12 @@ export default function Board() {
     <div dir="rtl" className={styles.board}>
       <nav className={styles.bar} aria-label="ניווט במצגת">
         {!shared && <Link href="/enrichment">חזרה להעשרה</Link>}
-        {(teacher || shared) && step === 0 && <Link href={`${base}/teacher`}>דף למורה</Link>}
+        {(teacher || shared) && step === 0 && (
+          <>
+            <Link href={`${base}/teacher`}>דף למורה</Link>
+            <Link href={`${base}/print`}>דפים להדפסה</Link>
+          </>
+        )}
         <span className={styles.steps}>
           <button type="button" onClick={() => move(-1)} disabled={step === 0}>
             הקודם

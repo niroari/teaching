@@ -36,6 +36,8 @@ import {
   type Question,
 } from "@/lib/data/mission-new-home";
 import { ANSWER_KEY, QUESTION_NOTES } from "@/lib/mission/answer-key";
+import { Segmented } from "@/components/site/ui";
+import MissionRosterTable from "./MissionRosterTable";
 
 interface Props {
   isTeacher: boolean;
@@ -162,6 +164,7 @@ export default function MissionDashboardView({
   textMuted,
   isLight,
 }: Props) {
+  const [view, setView] = useState<"works" | "roster">("works");
   const [teams, setTeams] = useState<MissionTeam[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -445,8 +448,35 @@ export default function MissionDashboardView({
     );
   };
 
+  const viewSwitch = (
+    <Segmented
+      label="תצוגת משימת בית חדש"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: "works", label: "בדיקת עבודות" },
+        { value: "roster", label: "טבלת תלמידים וציונים" },
+      ]}
+    />
+  );
+
+  if (view === "roster") {
+    return (
+      <div className="space-y-4 text-right" dir="rtl">
+        {viewSwitch}
+        <MissionRosterTable
+          teams={teams}
+          loading={loading}
+          onReload={load}
+          storageKey={demo ? "mission-roster-edits-demo" : undefined}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-right" dir="rtl">
+      <div className="lg:col-span-12">{viewSwitch}</div>
       {/* List */}
       <div className={`lg:col-span-4 rounded-lg border p-4 space-y-3 ${cardStyle} ${borderStyle}`}>
         <div className="flex items-center justify-between">

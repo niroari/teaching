@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Download, RefreshCw, RotateCcw } from "lucide-react";
 import { Badge, EmptyState, Spinner, btn } from "@/components/site/ui";
 import type { MissionTeam } from "@/lib/data/mission-new-home";
+import { normalizeClassName } from "@/lib/class-name";
 import { useStoredValue } from "@/lib/hooks/useStoredValue";
 import { downloadXlsx } from "@/lib/xlsx";
 
@@ -49,9 +50,6 @@ function parseEdits(raw: string | null): Edits {
   }
 }
 
-// Students type their class freely (ח׳2, ח'2, ח 2), so compare without the marks.
-const classKey = (s: string) => s.replace(/[\s'"׳״`´’.\-־]/g, "");
-
 const inputClass =
   "w-full rounded-md border border-line bg-card px-2 py-1.5 text-sm text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-line-strong focus:border-fg-muted";
 
@@ -82,7 +80,7 @@ export default function MissionRosterTable({
             key: `${t.id}-${m.uid}`,
             uid: m.uid,
             name: m.name,
-            studentClass: m.studentClass,
+            studentClass: normalizeClassName(m.studentClass),
             teamId: t.id,
             status: t.status,
             // A work returned for revision keeps its old score on the team; it is not final.
@@ -91,17 +89,13 @@ export default function MissionRosterTable({
         )
         .sort(
           (a, b) =>
-            classKey(a.studentClass).localeCompare(classKey(b.studentClass), "he", { numeric: true }) ||
+            a.studentClass.localeCompare(b.studentClass, "he", { numeric: true }) ||
             a.name.localeCompare(b.name, "he"),
         ),
     [teams],
   );
 
-  const classes = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const r of rows) if (!map.has(classKey(r.studentClass))) map.set(classKey(r.studentClass), r.studentClass);
-    return [...map];
-  }, [rows]);
+  const classes = useMemo(() => [...new Set(rows.map((r) => r.studentClass))], [rows]);
 
   const repeated = useMemo(() => {
     const count = new Map<string, number>();
@@ -111,7 +105,7 @@ export default function MissionRosterTable({
 
   const shown = rows.filter(
     (r) =>
-      (classFilter === "all" || classKey(r.studentClass) === classFilter) &&
+      (classFilter === "all" || r.studentClass === classFilter) &&
       (statusFilter === "all" || r.status === statusFilter),
   );
 
@@ -139,9 +133,9 @@ export default function MissionRosterTable({
             <span className="block">כיתה</span>
             <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className={`${inputClass} min-w-28`}>
               <option value="all">כל הכיתות</option>
-              {classes.map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
+              {classes.map((c) => (
+                <option key={c} value={c}>
+                  {c}
                 </option>
               ))}
             </select>

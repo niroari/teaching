@@ -5,9 +5,9 @@ import styles from "./board.module.css";
 
 const NIB = [-3, -2, -1, 0, 1, 2, 3];
 
-type Shape = "underline" | "circle" | "rule";
+type Shape = "underline" | "stroke" | "circle" | "rule";
 
-const SHAPES: Record<Shape, (w: number, h: number, seed: number) => string> = { underline, circle, rule };
+const SHAPES: Record<Shape, (w: number, h: number, seed: number) => string> = { underline, stroke, circle, rule };
 
 /** A red marker stroke fitted to its (positioned) parent. Different seeds give different hands. */
 export default function Mark({ shape, seed = 0 }: { shape: Shape; seed?: number }) {
@@ -45,6 +45,13 @@ function underline(w: number, h: number, seed: number) {
     `C ${w * 0.7} ${y - d + n(2)}, ${w * 0.35} ${y + d + n(3)}, ${-w * 0.02} ${y - d + n(4)}`,
     `C ${w * 0.1} ${y + d * 2}, ${w * 0.35} ${y + d * 2.6 + n(5)}, ${w * (0.62 + 0.12 * wobble(seed, 6))} ${y + d * 2.2}`,
   ].join(" ");
+}
+
+/** A single quick line, for small words where a second pass would blot. */
+function stroke(w: number, h: number, seed: number) {
+  const y = h * 1.02;
+  const n = (i: number) => wobble(seed, i) * h * 0.03;
+  return `M ${w * 1.04} ${y + n(1)} C ${w * 0.7} ${y - h * 0.03 + n(2)}, ${w * 0.3} ${y + h * 0.04 + n(3)}, ${-w * 0.05} ${y + n(4)}`;
 }
 
 /** One long stroke across the board, running off both edges. */

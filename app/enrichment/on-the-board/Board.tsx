@@ -9,7 +9,7 @@ import { useStoredValue } from "@/lib/hooks/useStoredValue";
 import Mark from "./Mark";
 import { useLessonBase } from "./useLessonBase";
 import { CATEGORIES, type Line, type Sentence } from "./sentences";
-import { NOTE_QUESTIONS, SCREENS, SITUATIONS, STORY, STORY_QUESTIONS, type Screen } from "./screens";
+import { NOTE_QUESTIONS, SCREENS, SITUATIONS, STORY, STORY_QUESTIONS, TURN_STEPS, type Screen } from "./screens";
 import styles from "./board.module.css";
 
 const LAST_STEP = SCREENS.length - 1;
@@ -178,14 +178,35 @@ function PlainScreen({ screen }: { screen: Exclude<Screen, { kind: "sort" }> }) 
           <Lines lines={STORY_QUESTIONS} />
         </main>
       );
+    case "turn":
+      return (
+        <main className={styles.turn}>
+          <h1>
+            <span>עכשיו</span>
+            <span>אתם.</span>
+          </h1>
+          <div>
+            {TURN_STEPS.map((step) => (
+              <p key={step}>{step}</p>
+            ))}
+          </div>
+        </main>
+      );
     case "situation": {
-      const situation = SITUATIONS[screen.index];
+      const { lines, question } = SITUATIONS[screen.index];
       return (
         <main key={screen.index} className={styles.sort}>
           <h1 className={styles.sentence}>
-            <Lines lines={situation.lines} />
+            <Lines lines={lines} />
           </h1>
-          <p className={styles.prompt}>{situation.prompt}</p>
+          <p className={styles.ask}>
+            {question[0]}
+            <span>
+              {question[1]}
+              <Mark shape="stroke" seed={screen.index + 5} />
+            </span>
+            {question[2]}
+          </p>
         </main>
       );
     }

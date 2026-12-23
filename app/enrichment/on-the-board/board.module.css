@@ -153,7 +153,6 @@
 }
 .noteRule,
 .whereRule,
-.prompt,
 .exit {
   font-family: var(--font-reading), sans-serif;
   font-size: max(1rem, calc(2.1 * var(--u)));
@@ -268,8 +267,45 @@
   justify-content: space-evenly;
   padding: 0 calc(5 * var(--u)) calc(4 * var(--u));
 }
-.prompt {
-  max-width: calc(60 * var(--u));
+
+/* ── Your turn ── */
+.turn {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(4 * var(--u));
+  padding: 0 calc(5 * var(--u)) calc(6 * var(--u));
+}
+.turn h1 {
+  align-self: flex-start;
+  font-weight: 700;
+  font-size: calc(23 * var(--u));
+  line-height: 0.86;
+}
+.turn h1 span {
+  display: block;
+}
+.turn h1 span:first-child {
+  font-size: 0.5em;
+  line-height: 1;
+}
+.turn p {
+  font-size: calc(4.6 * var(--u));
+  line-height: 1.3;
+}
+.turn p:first-child {
+  margin-bottom: 0.35em;
+  font-weight: 700;
+}
+.ask {
+  padding-bottom: calc(1.5 * var(--u));
+  font-size: calc(6.4 * var(--u));
+  line-height: 1;
+}
+.ask span {
+  position: relative;
+  display: inline-block;
 }
 
 /* ── Ending ── */

@@ -9,6 +9,7 @@ export type Screen =
   | { kind: "border"; drawn: boolean }
   | { kind: "story" }
   | { kind: "questions" }
+  | { kind: "turn" }
   | { kind: "situation"; index: number }
   | { kind: "ending"; wiped: boolean };
 
@@ -22,6 +23,7 @@ export const SCREENS: Screen[] = [
   { kind: "border", drawn: true },
   { kind: "story" },
   { kind: "questions" },
+  { kind: "turn" },
   { kind: "situation", index: 0 },
   { kind: "situation", index: 1 },
   { kind: "situation", index: 2 },
@@ -46,27 +48,37 @@ export const STORY_QUESTIONS: Line[] = [
   { text: "מי עוד באוטובוס היה יכול לעשות משהו?", size: 7.4, indent: 5 },
 ];
 
-export const SITUATIONS: { lines: Line[]; prompt: string }[] = [
+export const TURN_STEPS = [
+  "שלושה מצבים. בכל אחד, בזוגות:",
+  "חושבים מה הייתם באמת אומרים או עושים.",
+  "כותבים משפט אחד.",
+  "שניים או שלושה זוגות מקריאים.",
+];
+
+/** `question` is split around the word that gets the red underline. */
+export const SITUATIONS: { lines: Line[]; question: [string, string, string] }[] = [
   {
     lines: [
-      { text: "חבר שולח", size: 21 },
-      { text: "את זה בקבוצה.", size: 13, indent: 27 },
+      { text: "חבר שולח", size: 15 },
+      { text: "את השיר מהאוטובוס", size: 10, indent: 14 },
+      { text: "בקבוצה של הכיתה.", size: 10, indent: 30 },
     ],
-    prompt: "בזוגות: כתבו משפט אחד שהייתם באמת שולחים לו.",
+    question: ["מה אתם ", "כותבים", " לו?"],
   },
   {
     lines: [
-      { text: "כולם סביבך", size: 12, indent: 30 },
-      { text: "מתחילים לשיר.", size: 20 },
+      { text: "כולם סביבך", size: 11, indent: 30 },
+      { text: "מתחילים לשיר את זה.", size: 14.5 },
     ],
-    prompt: "ומה עושים אם לא מצליחים להגיד כלום?",
+    question: ["מה אתם ", "עושים", ", גם אם קשה לדבר?"],
   },
   {
     lines: [
-      { text: "הכתובת", size: 10, indent: 4 },
-      { text: "שוב", size: 21, indent: 12 },
-      { text: "על הלוח.", size: 10, indent: 40 },
+      { text: "הכתובת", size: 8, indent: 4 },
+      { text: "שוב", size: 14.5, indent: 12 },
+      { text: "על הלוח.", size: 8, indent: 34 },
+      { text: "אתם הראשונים שנכנסים.", size: 5.5, indent: 46 },
     ],
-    prompt: "אתם הראשונים שנכנסים לכיתה.",
+    question: ["מה אתם עושים ", "קודם", "?"],
   },
 ];

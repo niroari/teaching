@@ -48,7 +48,7 @@ export default function TeacherVisibilityPill({ pathname }: { pathname: string }
       <button
         type="button"
         onClick={() => setCollapsedPersist(false)}
-        className={`fixed bottom-4 left-4 z-[100] flex h-11 w-11 items-center justify-center rounded-full border shadow-md transition-colors cursor-pointer ${
+        className={`fixed bottom-4 left-4 z-[100] flex print:hidden h-11 w-11 items-center justify-center rounded-full border shadow-md transition-colors cursor-pointer ${
           previewAsStudent
             ? "border-amber-500 bg-amber-400 text-zinc-950"
             : item && isVisible
@@ -66,7 +66,7 @@ export default function TeacherVisibilityPill({ pathname }: { pathname: string }
   return (
     <div
       dir="rtl"
-      className="fixed bottom-4 left-4 z-[100] flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-1 rounded-lg border border-line-strong bg-card p-1.5 text-[13px] font-medium text-fg shadow-lg"
+      className="fixed bottom-4 left-4 z-[100] flex print:hidden max-w-[calc(100vw-2rem)] flex-wrap items-center gap-1 rounded-lg border border-line-strong bg-card p-1.5 text-[13px] font-medium text-fg shadow-lg"
     >
       {item && (
         <button

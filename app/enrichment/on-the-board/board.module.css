@@ -1,0 +1,355 @@
+/* This lesson has its own look on purpose: a classroom board, not a site page.
+   Light is a whiteboard, dark is a chalkboard. The colors stay inside this file. */
+.board {
+  --board: #eef2f3;
+  --ink: #17191b;
+  --faded: #5b6468;
+  --marker: #cf1f2b;
+  /* 1% of a 16:9 board that fits the window, so type keeps its proportions on any projector. */
+  --u: min(1vw, 1.78vh);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--board);
+  color: var(--ink);
+  font-family: var(--font-board), sans-serif;
+}
+
+:global([data-theme="dark"]) .board {
+  --board: #22302c;
+  --ink: #e8ebe3;
+  --faded: #a3b0a8;
+  --marker: #ff8d78;
+}
+
+.board button {
+  color: inherit;
+  cursor: pointer;
+}
+
+.board :focus-visible {
+  outline: 2px solid var(--marker);
+  outline-offset: 4px;
+}
+
+/* ── Controls: plain words along the top edge ── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-reading), sans-serif;
+  font-size: 0.875rem;
+  color: var(--faded);
+}
+.bar a:hover,
+.bar button:hover:not(:disabled) {
+  color: var(--ink);
+}
+.bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.steps {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline-start: auto;
+}
+.bar .theme {
+  border: 0;
+  color: inherit;
+}
+.bar .theme:hover {
+  background: none;
+}
+
+/* ── Opening ── */
+.free {
+  position: relative;
+  flex: 1;
+}
+.written {
+  position: absolute;
+  top: 7%;
+  right: 9%;
+  font-size: calc(8 * var(--u));
+  line-height: 1.1;
+  transform: rotate(-1.6deg);
+}
+.question {
+  position: absolute;
+  bottom: calc(3.5 * var(--u));
+  left: calc(3 * var(--u));
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: 0.76;
+  animation: appear 0.25s 0.7s both;
+}
+.question span {
+  display: block;
+}
+.question span:first-child {
+  font-weight: 400;
+  font-size: 0.5em;
+  line-height: 0.9;
+}
+
+/* ── Sorting ── */
+.sort {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: calc(1 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u));
+}
+.sentence {
+  font-weight: 700;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.2em;
+  line-height: 0.95;
+}
+.word {
+  position: relative;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(2 * var(--u)) calc(7 * var(--u));
+  font-size: max(1.75rem, calc(4.4 * var(--u)));
+  line-height: 1.1;
+}
+.categories button {
+  position: relative;
+}
+
+/* ── Anonymous notes ── */
+.noteFirst,
+.noteSecond {
+  position: absolute;
+  font-size: calc(8.4 * var(--u));
+  line-height: 0.95;
+  font-weight: 700;
+}
+.noteFirst {
+  top: 5%;
+  right: calc(6 * var(--u));
+}
+.noteSecond {
+  bottom: calc(15 * var(--u));
+  left: calc(5 * var(--u));
+  width: calc(56 * var(--u));
+  font-weight: 400;
+}
+.noteRule,
+.whereRule,
+.prompt,
+.exit {
+  font-family: var(--font-reading), sans-serif;
+  font-size: max(1rem, calc(2.1 * var(--u)));
+  line-height: 1.5;
+}
+.noteRule {
+  position: absolute;
+  bottom: calc(5 * var(--u));
+  right: calc(6 * var(--u));
+}
+
+/* ── Group sorting: instructions ── */
+.where {
+  position: absolute;
+  top: 0;
+  right: calc(5 * var(--u));
+  font-weight: 700;
+  font-size: calc(22 * var(--u));
+  line-height: 0.8;
+}
+.where span {
+  display: block;
+}
+.where span:first-child {
+  font-size: 0.42em;
+  line-height: 1;
+}
+.whereList {
+  position: absolute;
+  left: calc(6 * var(--u));
+  bottom: calc(5 * var(--u));
+  font-size: calc(5 * var(--u));
+  line-height: 1.12;
+}
+.whereRule {
+  position: absolute;
+  right: calc(5 * var(--u));
+  bottom: calc(5.5 * var(--u));
+  width: calc(37 * var(--u));
+}
+
+/* ── The line ── */
+.border {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: calc(4 * var(--u));
+}
+.border h1 span,
+.below span {
+  display: block;
+}
+.whereBorder {
+  padding-inline: calc(5 * var(--u));
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  line-height: 1;
+}
+.above {
+  padding-inline-start: calc(5 * var(--u));
+  font-weight: 700;
+  font-size: calc(13.5 * var(--u));
+  line-height: 0.95;
+}
+.above span:first-child {
+  font-size: 0.6em;
+}
+.rule {
+  position: relative;
+  height: calc(5 * var(--u));
+}
+.below {
+  padding-inline-start: calc(29 * var(--u));
+  font-size: calc(7.6 * var(--u));
+  line-height: 1.05;
+  animation: appear 0.25s 0.7s both;
+}
+
+/* ── The story: a quiet page ── */
+.story {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: calc(1.5 * var(--u)) calc(9 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u));
+}
+.page {
+  width: max(17rem, calc(55 * var(--u)));
+  font-family: var(--font-reading), sans-serif;
+  font-size: max(1rem, calc(1.95 * var(--u)));
+  line-height: 1.62;
+}
+.page p + p {
+  text-indent: 1.6em;
+}
+.page .fiction {
+  margin-top: 1.4em;
+  text-indent: 0;
+  font-size: 0.75em;
+  color: var(--faded);
+}
+.name {
+  align-self: flex-end;
+  font-size: calc(17 * var(--u));
+  line-height: 0.8;
+}
+.questions {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 0 calc(5 * var(--u)) calc(4 * var(--u));
+}
+.prompt {
+  max-width: calc(60 * var(--u));
+}
+
+/* ── Ending ── */
+.trace {
+  opacity: 0.07;
+}
+.ink {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  clip-path: inset(-20% 0 -20% -5%);
+}
+.wiped {
+  clip-path: inset(-20% 105% -20% -5%);
+  animation: wipe 0.9s ease-in-out;
+}
+.own {
+  position: absolute;
+  top: 34%;
+  right: calc(8 * var(--u));
+  width: calc(84 * var(--u));
+  resize: none;
+  scrollbar-width: none;
+  background: none;
+  font-size: calc(12.5 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  caret-color: var(--marker);
+}
+.own::placeholder {
+  color: var(--ink);
+  opacity: 0.28;
+}
+.board .own:focus-visible {
+  outline: none;
+}
+.exit {
+  position: absolute;
+  bottom: calc(4 * var(--u));
+  right: calc(9 * var(--u));
+}
+
+/* ── Marker strokes ── */
+.mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mark path {
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: max(1.5px, calc(0.2 * var(--u)));
+  transform: translate(calc(var(--nib) * 0.035 * var(--u)), calc(var(--nib) * -0.1 * var(--u)));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 0.55s ease-out both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(-20% 0 -20% -5%);
+  }
+}

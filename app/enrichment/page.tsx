@@ -8,6 +8,15 @@ import { useVisibility } from "@/lib/context/VisibilityContext";
 
 const ENRICHMENT_TOPICS = [
   {
+    slug: "on-the-board",
+    image: "/images/enrichment-on-the-board.jpg",
+    alt: "לוח לבן שכתוב עליו: מה בעצם כתוב כאן?",
+    title: "מה בעצם כתוב על הלוח?",
+    desc: "שיעור כיתה על ההבדל בין ביקורת לבין גזענות והסתה, ועל מה שאפשר לעשות כשנתקלים בהן.",
+    link: "/enrichment/on-the-board",
+    badge: "שיעור ומצגת"
+  },
+  {
     slug: "israeli-politics",
     image: "/images/enrichment-israeli-politics.jpg",
     alt: "משכן הכנסת",

@@ -78,6 +78,7 @@ export const CONTENT_ITEMS: ContentItem[] = [
 
   // ── Enrichment ──
   { id: "enrichment.israeli-politics", title: "עושים סדר בפוליטיקה הישראלית", subject: "enrichment", kind: "presentation", path: "/enrichment/israeli-politics" },
+  { id: "enrichment.on-the-board", title: "מה בעצם כתוב על הלוח?", subject: "enrichment", kind: "presentation", path: "/enrichment/on-the-board" },
   { id: "enrichment.israel-game", title: "חידון מפת ישראל", subject: "enrichment", kind: "game", path: "/enrichment/israel-game" },
   { id: "enrichment.evolution", title: "אבולוציה", subject: "enrichment", kind: "lesson", path: "/enrichment/evolution" },
   { id: "enrichment.human-history", title: "קיצור תולדות האנושות", subject: "enrichment", kind: "lesson", path: "/enrichment/human-history" },

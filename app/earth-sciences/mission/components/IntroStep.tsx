@@ -119,7 +119,7 @@ export default function IntroStep({ api }: { api: FieldApi }) {
         ))}
         <div className="space-y-1.5">
           <p className={`text-sm font-semibold ${t.title}`}>מאיפה לקחתם את הנתונים? (שם האתר וקישור)</p>
-          <AnswerText api={api} k={BLANK_SOURCE_KEY} rows={2} placeholder="לדוגמה: אתר נאס״א, https://..." />
+          <AnswerText api={api} k={BLANK_SOURCE_KEY} rows={2} allowPaste placeholder="לדוגמה: אתר נאס״א, https://..." />
         </div>
       </section>
     </div>

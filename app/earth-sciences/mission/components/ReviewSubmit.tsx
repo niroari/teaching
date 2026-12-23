@@ -115,7 +115,7 @@ export default function ReviewSubmit({
       <section className={`rounded-xl border p-5 space-y-3 ${t.card} ${t.border}`}>
         <h3 className={`text-lg font-bold ${t.title}`}>מקורות</h3>
         <p className={`text-sm ${t.muted}`}>לפחות 2 מקורות: שם האתר וכתובת הקישור, כל מקור בשורה נפרדת.</p>
-        <AnswerText api={api} k={SOURCES_KEY} rows={4} placeholder={"נאס״א – https://...\nהידען – https://..."} />
+        <AnswerText api={api} k={SOURCES_KEY} rows={4} allowPaste placeholder={"נאס״א – https://...\nהידען – https://..."} />
       </section>
 
       <section className={`rounded-xl border p-5 space-y-3 ${t.card} ${t.border}`}>

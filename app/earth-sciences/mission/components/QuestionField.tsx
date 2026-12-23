@@ -53,7 +53,20 @@ function useNoPaste() {
   return { fieldProps: { onPaste: block, onDrop: block }, notice };
 }
 
-export function AnswerText({ api, k, rows = 3, placeholder }: { api: FieldApi; k: string; rows?: number; placeholder?: string }) {
+// `allowPaste` is for the source boxes only, where students need to paste links.
+export function AnswerText({
+  api,
+  k,
+  rows = 3,
+  placeholder,
+  allowPaste = false,
+}: {
+  api: FieldApi;
+  k: string;
+  rows?: number;
+  placeholder?: string;
+  allowPaste?: boolean;
+}) {
   const { fieldProps, notice } = useNoPaste();
   return (
     <div>
@@ -64,7 +77,7 @@ export function AnswerText({ api, k, rows = 3, placeholder }: { api: FieldApi; k
         disabled={api.locked}
         placeholder={placeholder ?? "כתבו כאן את התשובה..."}
         onChange={(e) => api.setAnswer(k, e.target.value)}
-        {...fieldProps}
+        {...(allowPaste ? {} : fieldProps)}
         className={`${textareaBase} ${api.theme.input} disabled:opacity-80`}
       />
       {notice}

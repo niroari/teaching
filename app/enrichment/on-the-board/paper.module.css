@@ -188,7 +188,59 @@
 .pairs dt {
   font-weight: 700;
 }
+
+/* ── What students bring from home ── */
+.guide + .guide {
+  margin-top: 1.5rem;
+}
+.replies h2,
+.facts h2 {
+  margin-top: 0;
+}
+.replies .lead {
+  margin: 0 0 1rem;
+}
+.replies h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--font-board), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  break-after: avoid;
+}
+.reply {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1.5rem;
+  padding: 0.45rem 0;
+  break-inside: avoid;
+}
+.claim {
+  font-weight: 700;
+}
+.aside {
+  font-size: 0.85em;
+  color: var(--faded);
+}
+.facts li + li {
+  margin-top: 0.4rem;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 1rem;
+  font-size: 0.875em;
+}
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 40rem) {
+  .reply {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
   .sheet {
     padding: 1.25rem;
   }
@@ -222,5 +274,40 @@
   .guide {
     font-size: 10pt;
     line-height: 1.45;
+  }
+  .guide + .guide {
+    margin-top: 0;
+  }
+  .replies {
+    break-before: page;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  .replies h3 {
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+  }
+  .replies .lead {
+    margin-bottom: 0.4rem;
+  }
+  .replies .pairs > div,
+  .reply {
+    padding: 0.14rem 0;
+  }
+  /* Shares the page with the replies, so one sheet holds everything needed mid-discussion. */
+  .facts {
+    padding-top: 0.6rem;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    break-inside: avoid;
+  }
+  .facts h2 {
+    font-size: 1.5rem;
+  }
+  .facts li + li {
+    margin-top: 0.1rem;
+  }
+  .facts .sources {
+    margin-top: 0.3rem;
   }
 }

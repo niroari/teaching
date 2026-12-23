@@ -7,7 +7,7 @@ import { useVisibility } from "@/lib/context/VisibilityContext";
 import PaperBar from "../PaperBar";
 import { useLessonBase } from "../useLessonBase";
 import styles from "../paper.module.css";
-import { AFTER, BEFORE, OBJECTIONS, OPENING_WORDS, SORTING_NOTES, STAGES } from "./guide";
+import { AFTER, BEFORE, FACTS, OBJECTIONS, OPENING_WORDS, SORTING_NOTES, SOURCES, STAGES, STEPS, STOP } from "./guide";
 
 export default function TeacherPage() {
   const { bypass } = useVisibility();
@@ -59,24 +59,7 @@ export default function TeacherPage() {
         })}
 
         <h2>כיוונים למיון</h2>
-        <dl className={styles.pairs}>
-          {SORTING_NOTES.map(([sentence, note]) => (
-            <div key={sentence}>
-              <dt>{sentence}</dt>
-              <dd>{note}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <h2>אם אומרים לך</h2>
-        <dl className={styles.pairs}>
-          {OBJECTIONS.map(([claim, answer]) => (
-            <div key={claim}>
-              <dt>״{claim}״</dt>
-              <dd>{answer}</dd>
-            </div>
-          ))}
-        </dl>
+        <Pairs pairs={SORTING_NOTES} />
 
         <h2>אחרי</h2>
         <ul>
@@ -85,6 +68,62 @@ export default function TeacherPage() {
           ))}
         </ul>
       </article>
+
+      <article className={`${styles.sheet} ${styles.guide} ${styles.replies}`}>
+        <h2>משפטים שמגיעים מהבית</h2>
+        <p className={styles.lead}>
+          ברוב המשפטים מעורבבות עובדה, עמדה פוליטית ומסקנה על אנשים. על העמדה לא מתווכחים. עוצרים רק במסקנה.
+        </p>
+        <Pairs pairs={STEPS} />
+
+        {OBJECTIONS.map(({ topic, items }) => (
+          <section key={topic}>
+            <h3>{topic}</h3>
+            {items.map((o) => (
+              <div key={o.claim} className={styles.reply}>
+                <p className={styles.claim}>״{o.claim}״</p>
+                <div>
+                  <p>{o.answer}</p>
+                  <p className={styles.aside}>{o.note}</p>
+                </div>
+              </div>
+            ))}
+          </section>
+        ))}
+
+        <h3>מתי לא עונים</h3>
+        <Pairs pairs={STOP} />
+      </article>
+
+      <article className={`${styles.sheet} ${styles.guide} ${styles.facts}`}>
+        <h2>העובדות, אם ישאלו</h2>
+        <ul>
+          {FACTS.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <p className={styles.sources}>
+          לבדיקה:
+          {SOURCES.map(([label, href]) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer">
+              {label}
+            </a>
+          ))}
+        </p>
+      </article>
     </div>
+  );
+}
+
+function Pairs({ pairs }: { pairs: [string, string][] }) {
+  return (
+    <dl className={styles.pairs}>
+      {pairs.map(([term, text]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

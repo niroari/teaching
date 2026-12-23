@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Download, RefreshCw, RotateCcw } from "lucide-react";
+import { Download, RefreshCw, RotateCcw, Trash2, Undo2 } from "lucide-react";
 import { Badge, EmptyState, Spinner, btn } from "@/components/site/ui";
 import type { MissionTeam } from "@/lib/data/mission-new-home";
 import { normalizeClassName } from "@/lib/class-name";
@@ -35,18 +35,20 @@ interface Row {
 }
 
 // The teacher's own wording for the export. Kept in this browser only; the
-// names the students registered with are never changed.
+// students' records are never changed.
 interface Edits {
   headers: Partial<Record<Column, string>>;
   names: Record<string, string>;
+  /** Keys of rows the teacher took out of the table. */
+  removed: string[];
 }
 
 function parseEdits(raw: string | null): Edits {
   try {
     const v = JSON.parse(raw ?? "") as Partial<Edits> | null;
-    return { headers: v?.headers ?? {}, names: v?.names ?? {} };
+    return { headers: v?.headers ?? {}, names: v?.names ?? {}, removed: v?.removed ?? [] };
   } catch {
-    return { headers: {}, names: {} };
+    return { headers: {}, names: {}, removed: [] };
   }
 }
 
@@ -68,11 +70,12 @@ export default function MissionRosterTable({
   const edits = useMemo(() => parseEdits(raw), [raw]);
   const [classFilter, setClassFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<Status | "all">("all");
+  const [showRemoved, setShowRemoved] = useState(false);
 
   const update = (change: (e: Edits) => Edits) => setRaw((prev) => JSON.stringify(change(parseEdits(prev))));
 
   // One row per student. Sorted by the registered name, so rows stay put while a name is edited.
-  const rows = useMemo<Row[]>(
+  const allRows = useMemo<Row[]>(
     () =>
       teams
         .flatMap((t) =>
@@ -95,7 +98,13 @@ export default function MissionRosterTable({
     [teams],
   );
 
+  const removedKeys = useMemo(() => new Set(edits.removed), [edits.removed]);
+  const rows = useMemo(() => allRows.filter((r) => !removedKeys.has(r.key)), [allRows, removedKeys]);
+  const removedRows = allRows.filter((r) => removedKeys.has(r.key));
+
   const classes = useMemo(() => [...new Set(rows.map((r) => r.studentClass))], [rows]);
+  // Removing the last row of the chosen class takes the class off the list: show all again.
+  const activeClass = classes.includes(classFilter) ? classFilter : "all";
 
   const repeated = useMemo(() => {
     const count = new Map<string, number>();
@@ -105,7 +114,7 @@ export default function MissionRosterTable({
 
   const shown = rows.filter(
     (r) =>
-      (classFilter === "all" || r.studentClass === classFilter) &&
+      (activeClass === "all" || r.studentClass === activeClass) &&
       (statusFilter === "all" || r.status === statusFilter),
   );
 
@@ -122,8 +131,13 @@ export default function MissionRosterTable({
     });
 
   const reset = () => {
-    if (window.confirm("לבטל את כל השינויים בשמות העמודות ובשמות התלמידים?")) setRaw(null);
+    if (window.confirm("לבטל את כל השינויים בשמות העמודות ובשמות התלמידים?")) {
+      update((x) => ({ ...x, headers: {}, names: {} }));
+    }
   };
+
+  const remove = (key: string) => update((x) => ({ ...x, removed: [...new Set([...x.removed, key])] }));
+  const restore = (key: string) => update((x) => ({ ...x, removed: x.removed.filter((k) => k !== key) }));
 
   return (
     <section className="space-y-4 rounded-lg border border-line bg-card p-4 text-right" dir="rtl">
@@ -131,7 +145,7 @@ export default function MissionRosterTable({
         <div className="flex flex-wrap items-end gap-3">
           <label className="space-y-1 text-xs font-medium text-fg-muted">
             <span className="block">כיתה</span>
-            <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className={`${inputClass} min-w-28`}>
+            <select value={activeClass} onChange={(e) => setClassFilter(e.target.value)} className={`${inputClass} min-w-28`}>
               <option value="all">כל הכיתות</option>
               {classes.map((c) => (
                 <option key={c} value={c}>
@@ -162,7 +176,7 @@ export default function MissionRosterTable({
           </button>
           {edited && (
             <button type="button" onClick={reset} className={btn.ghost}>
-              <RotateCcw className="h-4 w-4" strokeWidth={1.75} /> ביטול השינויים
+              <RotateCcw className="h-4 w-4" strokeWidth={1.75} /> ביטול שינויי השמות
             </button>
           )}
           <button type="button" onClick={exportTable} disabled={shown.length === 0} className={btn.primary}>
@@ -172,7 +186,8 @@ export default function MissionRosterTable({
       </div>
 
       <p className="text-xs leading-relaxed text-fg-muted">
-        אפשר לערוך את כותרות העמודות ואת שמות התלמידים לפני הייצוא. השינויים נשמרים בדפדפן הזה ולא משנים את השמות במערכת.
+        אפשר לערוך את כותרות העמודות ואת שמות התלמידים ולהסיר שורות לפני הייצוא. השינויים נשמרים בדפדפן הזה בלבד: השמות
+        והעבודות במערכת לא משתנים ולא נמחקים.
         מיוצאות רק השורות שמוצגות. תלמידים שלא פתחו צוות ולא הצטרפו לצוות לא מופיעים כאן.
       </p>
 
@@ -196,6 +211,9 @@ export default function MissionRosterTable({
                     />
                   </th>
                 ))}
+                <th scope="col" className="w-12 p-2">
+                  <span className="sr-only">הסרה</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -225,10 +243,50 @@ export default function MissionRosterTable({
                     <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
                   </td>
                   <td className="p-2 px-4 font-semibold tabular-nums">{r.score ?? <span className="text-fg-subtle">—</span>}</td>
+                  <td className="p-2">
+                    <button
+                      type="button"
+                      onClick={() => remove(r.key)}
+                      aria-label={`הסרת השורה של ${nameOf(r)}`}
+                      title="הסרה מהטבלה"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-danger-soft hover:text-danger cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" strokeWidth={1.75} />
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {removedRows.length > 0 && (
+        <div className="space-y-2">
+          <button type="button" aria-expanded={showRemoved} onClick={() => setShowRemoved((v) => !v)} className={btn.ghost}>
+            {showRemoved ? "הסתרת השורות שהוסרו" : "הצגת השורות שהוסרו"} ({removedRows.length})
+          </button>
+          {showRemoved && (
+            <ul className="divide-y divide-line rounded-md border border-line bg-subtle">
+              {removedRows.map((r) => (
+                <li key={r.key} className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 text-sm text-fg-muted">
+                  <span>
+                    {[nameOf(r), r.studentClass, `צוות ${r.teamId}`, STATUS[r.status].label, r.score !== null && `ציון ${r.score}`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => restore(r.key)}
+                    aria-label={`החזרת השורה של ${nameOf(r)}`}
+                    className={btn.ghost}
+                  >
+                    <Undo2 className="h-4 w-4" strokeWidth={1.75} /> החזרה לטבלה
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </section>

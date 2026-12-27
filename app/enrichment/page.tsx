@@ -27,6 +27,15 @@ const ENRICHMENT_TOPICS = [
     badge: "שיעור דיאלוג ומצגת"
   },
   {
+    slug: "borders",
+    image: "/images/enrichment-borders.jpg",
+    alt: "חביות כחולות שמסמנות את הקו הכחול בגבול לבנון",
+    title: "גבולות ישראל, 1947 עד היום",
+    desc: "אטלס אינטראקטיבי: איך השתנו הקווים על המפה מתוכנית החלוקה ועד היום, השוואה בין תקופות ואתגר לכיתה.",
+    link: "/enrichment/borders",
+    badge: "אטלס אינטראקטיבי"
+  },
+  {
     slug: "israel-game",
     image: "/images/enrichment-israel-game.jpg",
     alt: "ישראל, סיני והנילוס מתחנת החלל",

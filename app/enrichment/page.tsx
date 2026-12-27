@@ -1,12 +1,26 @@
 "use client";
 
 import React from "react";
+import { FileText } from "lucide-react";
 import PageShell from "@/components/site/PageShell";
 import PageHeader from "@/components/site/PageHeader";
-import { Badge, LinkCard } from "@/components/site/ui";
+import { Badge, LinkCard, btn } from "@/components/site/ui";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 
-const ENRICHMENT_TOPICS = [
+interface Topic {
+  slug: string;
+  image: string;
+  alt: string;
+  title: string;
+  desc: string;
+  icon?: string;
+  link: string;
+  badge: string;
+  /** A printable PDF that goes with the lesson, shown as a button on the card. */
+  worksheet?: string;
+}
+
+const ENRICHMENT_TOPICS: Topic[] = [
   {
     slug: "on-the-board",
     image: "/images/enrichment-on-the-board.jpg",
@@ -33,7 +47,8 @@ const ENRICHMENT_TOPICS = [
     title: "גבולות ישראל, 1947 עד היום",
     desc: "אטלס אינטראקטיבי: איך השתנו הקווים על המפה מתוכנית החלוקה ועד היום, השוואה בין תקופות ואתגר לכיתה.",
     link: "/enrichment/borders",
-    badge: "אטלס אינטראקטיבי"
+    badge: "אטלס אינטראקטיבי",
+    worksheet: "/borders/worksheet.pdf"
   },
   {
     slug: "israel-game",
@@ -109,6 +124,12 @@ export default function EnrichmentHubPage() {
             description={topic.desc}
             meta={<Badge>{topic.badge}</Badge>}
             cta="כניסה ללומדה"
+            actions={topic.worksheet && (
+              <a href={topic.worksheet} target="_blank" rel="noopener" className={`${btn.secondary} whitespace-nowrap only:col-span-2`}>
+                <FileText className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                דף עבודה להדפסה (PDF)
+              </a>
+            )}
           />
         ))}
       </div>

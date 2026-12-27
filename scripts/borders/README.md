@@ -12,6 +12,7 @@ Same look and structure as `public/tectonics` (dark survey atlas, side panel, pr
 | `public/borders/tiles/` | Satellite (EOX Sentinel-2 cloudless **2016**, the CC BY 4.0 year; later years are non-commercial) and relief tiles, bundled so the map needs no outside server. |
 | `public/borders/lib/` | MapLibre GL JS 5.24.2 (BSD-3). |
 | `scripts/borders/build_data.py` | Turns `raw/` into `geo.js`. From the project root, with shapely, numpy and pillow: `python3 scripts/borders/build_data.py` |
+| `public/borders/worksheet.pdf` | Two-page worksheet for black-and-white printing, linked from the lesson card. Made from the quiz in `content.js`: after changing the quiz run `node scripts/borders/build_worksheet.mjs` (needs Google Chrome). |
 
 Visibility: content-registry item `enrichment.borders`, enabled for students in /admin.
 

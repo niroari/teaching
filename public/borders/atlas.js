@@ -26,6 +26,12 @@
     x.beginPath(); for (const o of [-n, 0, n]) { x.moveTo(o, n); x.lineTo(o + n, 0); } x.stroke();
     return x.getImageData(0, 0, n, n);
   }
+  // White dots: tells "Israeli law applied" from the blue stripes of "held by the army", by shape and not only by colour
+  function dots() {
+    const n = 14, c = document.createElement('canvas'); c.width = c.height = n;
+    const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(n / 2, n / 2, 2.3, 0, 7); x.fill();
+    return x.getImageData(0, 0, n, n);
+  }
   function style() {
     const layers = [
       { id: 'bg', type: 'background', paint: { 'background-color': '#0A1420' } },
@@ -38,7 +44,7 @@
       sources[s] = { type: 'geojson', data: empty };
       layers.push(
         { id: s + '-fill', type: 'fill', source: s, paint: { 'fill-color': match(C.fills, f => f.color, '#888'), 'fill-opacity': match(C.fills, f => f.hatch ? f.base || 0.1 : f.op, 0.4) } },
-        { id: s + '-hatch', type: 'fill', source: s, filter: ['in', ['get', 'k'], ['literal', Object.keys(C.fills).filter(k => C.fills[k].hatch)]], paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0.9 } },
+        { id: s + '-hatch', type: 'fill', source: s, filter: ['in', ['get', 'k'], ['literal', Object.keys(C.fills).filter(k => C.fills[k].hatch)]], paint: { 'fill-pattern': match(C.fills, f => f.dots ? 'dots' : 'hatch', 'hatch'), 'fill-opacity': 0.9 } },
         { id: s + '-edge', type: 'line', source: s, paint: { 'line-color': match(C.fills, f => f.color, '#888'), 'line-width': 1.2, 'line-opacity': 0.75 } });
     }
     layers.push({ id: 'arrows', type: 'fill', source: 'arrows', paint: { 'fill-color': '#FF7A4D', 'fill-opacity': 0.88, 'fill-outline-color': '#05070B' } });
@@ -78,7 +84,7 @@
       maxBounds: [[27, 24.5], [42.5, 38]], attributionControl: false, fadeDuration: 0, dragRotate: true,
     });
     map.keyboard.disable();
-    map.on('styleimagemissing', e => { if (e.id === 'hatch' && !map.hasImage('hatch')) map.addImage('hatch', hatch(C.fills.hold.color), { pixelRatio: 1.6 }); });
+    map.on('styleimagemissing', e => { if (e.id === 'hatch' && !map.hasImage('hatch')) map.addImage('hatch', hatch(C.fills.hold.color), { pixelRatio: 1.6 }); if (e.id === 'dots' && !map.hasImage('dots')) map.addImage('dots', dots(), { pixelRatio: 1.6 }); });
     let markers = [], run = 0, current = null;
     const loaded = new Promise(res => map.once('style.load', res));
     const label = (cls, text, lng, lat, color) => {
@@ -173,7 +179,7 @@
 
   // ---------------- Small drawing helpers ----------------
   const lineKey = k => `<svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><path d="M0 4H30" stroke="${C.kinds[k].color}" stroke-width="4" ${C.kinds[k].dash ? `stroke-dasharray="${C.kinds[k].dash.map(d => d * 3).join(' ')}"` : ''}/></svg>`;
-  const fillKey = k => `<span class="sw ${C.fills[k].hatch ? 'hatch' : ''} ${C.fills[k].base ? 'base' : ''}" style="--c:${C.fills[k].color}"></span>`;
+  const fillKey = k => `<span class="sw ${C.fills[k].hatch ? 'hatch' : ''} ${C.fills[k].dots ? 'dots' : ''}" style="--c:${C.fills[k].color}"></span>`;
   function drawKeys(st) {
     const ks = [...new Set(st.l.map(l => l[1]))].filter(k => C.kinds[k]), fs = [...new Set(st.a.map(a => a[1]))];
     $('keys').innerHTML = [...fs.map(k => `<div>${fillKey(k)}<span>${C.fills[k].name}</span></div>`), ...ks.map(k => `<div>${lineKey(k)}<span>${C.kinds[k].name}</span></div>`)].join('');

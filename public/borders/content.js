@@ -24,7 +24,7 @@ window.CONTENT = {
     intl:  { name: "אזור בין-לאומי", color: "#F1EFE8", op: 0.5 },
     other: { name: "בשליטת מדינה אחרת", color: "#C9A46A", op: 0.45 },
     hold:  { name: "בשליטת צה״ל, לא חלק משטח המדינה", color: "#4A8FE7", op: 0.95, hatch: true },
-    claim: { name: "החוק הישראלי הוחל, רוב העולם לא מכיר בכך", color: "#4A8FE7", op: 0.95, hatch: true, base: 0.24 },
+    claim: { name: "החוק הישראלי הוחל, רוב העולם לא מכיר בכך", color: "#C58AF0", op: 0.95, hatch: true, base: 0.42, dots: true },
     un:    { name: "אזור חיץ או אזור מפורז", color: "#F1EFE8", op: 0.42 },
     paA:   { name: "שטח A", color: "#E07A5F", op: 0.62 },
     paB:   { name: "שטח B", color: "#F2C879", op: 0.55 },

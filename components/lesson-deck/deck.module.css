@@ -1,0 +1,1101 @@
+/* "Stopped time": a poster series, not a site page, so it keeps its own palette and type.
+   A thick bar is an action in progress. A thin vertical line is eight o'clock.
+   Sizes are in stage pixels (1920 wide); --px scales them to the container. */
+
+.stage,
+.screen {
+  --ground: #dde5dc;
+  --ink: #16241f;
+  --shade: #aebdae;
+  --was: #2447b8; /* only was / were */
+  --ing: #b92b12; /* only -ing */
+}
+:global([data-theme="dark"]) .stage,
+:global([data-theme="dark"]) .screen {
+  --ground: #16241f;
+  --ink: #dde5dc;
+  --shade: #4a5f54;
+  --was: #8fa8ff;
+  --ing: #ff8a70;
+}
+/* Reversed slides, and no colored grammar on them. */
+.stage.dark,
+.screen.dark,
+:global([data-theme="dark"]) .stage.dark,
+:global([data-theme="dark"]) .screen.dark {
+  --ground: #16241f;
+  --ink: #dde5dc;
+  --shade: #4a5f54;
+  --was: currentColor;
+  --ing: currentColor;
+}
+/* Printed slides are always on the light ground. */
+.printed .stage,
+:global([data-theme="dark"]) .printed .stage {
+  --ground: #dde5dc;
+  --ink: #16241f;
+  --shade: #aebdae;
+  --was: #2447b8;
+  --ing: #b92b12;
+}
+.printed .stage.dark,
+:global([data-theme="dark"]) .printed .stage.dark {
+  --ground: #16241f;
+  --ink: #dde5dc;
+  --shade: #4a5f54;
+  --was: currentColor;
+  --ing: currentColor;
+}
+
+/* ── Stage ── */
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+.stage {
+  --px: calc(100cqw / 1920);
+  --line-x: calc(1264 * var(--px));
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-plex), sans-serif;
+  font-size: calc(44 * var(--px));
+  line-height: 1.35;
+  text-align: left;
+}
+.stage > * {
+  position: absolute;
+}
+.stage h1,
+.stage h2,
+.digits {
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+}
+.was {
+  color: var(--was);
+}
+.ing {
+  color: var(--ing);
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+}
+.dark .ing {
+  text-decoration: none;
+}
+.blank {
+  display: inline-block;
+  width: 2.2em;
+  border-bottom: 0.07em solid currentColor;
+}
+.hebrew {
+  display: block;
+  letter-spacing: 0;
+  width: fit-content;
+  text-align: right;
+}
+.example {
+  font-weight: 500;
+}
+.instructions p {
+  font-weight: 500;
+}
+.arrow {
+  display: inline-block;
+  width: 1.1em;
+  height: 0.7em;
+  vertical-align: -0.02em;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.becomes {
+  display: block;
+}
+.marker {
+  top: calc(44 * var(--px));
+  right: calc(96 * var(--px));
+  font-size: calc(30 * var(--px));
+  font-weight: 500;
+  line-height: 1;
+}
+.marker span {
+  margin-left: 0.6em;
+  font-weight: 700;
+}
+
+/* The two shapes. The bar always runs past both edges, on any screen shape. */
+.bar {
+  z-index: 1;
+  left: -100vw;
+  right: -100vw;
+  background: var(--ink);
+}
+.line {
+  left: var(--line-x);
+  top: -100vh;
+  bottom: -100vh;
+  width: calc(6 * var(--px));
+  background: var(--ink);
+}
+.ink {
+  fill: var(--ink);
+}
+.shade {
+  fill: var(--shade);
+}
+.ground {
+  fill: var(--ground);
+}
+.art svg,
+.artTop svg,
+.artBottom svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Where the line cuts through the bar. */
+.headline .cut,
+.finale .cut {
+  display: none;
+}
+.cut {
+  position: absolute;
+  left: calc(100vw + var(--line-x));
+  top: 0;
+  bottom: 0;
+  width: calc(6 * var(--px));
+  background: var(--ground);
+}
+
+/* ── Timer ── */
+.timer {
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--px));
+}
+.digits {
+  font-size: calc(170 * var(--px));
+  font-variant-numeric: tabular-nums;
+  padding: 0.08em 0.14em 0.04em 0;
+}
+.timer[data-over] .digits {
+  background: var(--ink);
+  color: var(--ground);
+  padding-left: 0.14em;
+}
+.timerButtons {
+  display: flex;
+  gap: calc(8 * var(--px));
+  opacity: 0.25;
+  transition: opacity 0.2s;
+}
+.timerButtons button {
+  display: grid;
+  place-items: center;
+  width: calc(60 * var(--px));
+  height: calc(60 * var(--px));
+  font-size: calc(40 * var(--px));
+  font-weight: 600;
+  cursor: pointer;
+}
+.timerButtons button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.timerButtons svg {
+  width: calc(38 * var(--px));
+  height: calc(38 * var(--px));
+}
+.awake .timerButtons,
+.timerButtons:focus-within {
+  opacity: 1;
+}
+
+/* ── 1. A moment ── */
+.moment .bar {
+  top: calc(850 * var(--px));
+  height: calc(130 * var(--px));
+}
+.moment h1 {
+  inset: 0;
+}
+.moment .time {
+  position: absolute;
+  left: calc(60 * var(--px));
+  top: calc(130 * var(--px));
+  font-size: calc(900 * var(--px));
+}
+.moment .rest {
+  position: absolute;
+  left: calc(1310 * var(--px));
+  top: calc(640 * var(--px));
+  font-size: calc(165 * var(--px));
+}
+
+/* ── 2. Headline ── */
+.headline .bar {
+  top: calc(960 * var(--px));
+  bottom: -100vh;
+}
+.headline .line {
+  display: none;
+}
+.headline h1 {
+  left: calc(84 * var(--px));
+  top: calc(100 * var(--px));
+  font-size: calc(300 * var(--px));
+}
+.headline h1 span {
+  display: block;
+}
+.headline .art {
+  left: calc(1250 * var(--px));
+  top: calc(352 * var(--px));
+  width: calc(800 * var(--px));
+}
+.headline .ask {
+  left: calc(96 * var(--px));
+  top: calc(630 * var(--px));
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+  font-size: calc(130 * var(--px));
+  line-height: 0.9;
+}
+.headline .todo {
+  left: calc(96 * var(--px));
+  top: calc(800 * var(--px));
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: calc(60 * var(--px));
+  line-height: 1.3;
+}
+.headline .todo .instructions {
+  grid-row: span 2;
+}
+.headline .timer {
+  left: calc(640 * var(--px));
+  top: calc(600 * var(--px));
+}
+
+/* ── 3. Reading ── */
+.reading h1 {
+  left: calc(88 * var(--px));
+  top: calc(72 * var(--px));
+  font-size: calc(210 * var(--px));
+}
+.reading .text {
+  left: calc(96 * var(--px));
+  top: calc(286 * var(--px));
+  width: calc(1290 * var(--px));
+  font-size: calc(58 * var(--px));
+  line-height: 1.3;
+}
+.reading > .hebrew {
+  left: calc(620 * var(--px));
+  bottom: calc(56 * var(--px));
+  font-size: calc(40 * var(--px));
+}
+.reading .artTop {
+  left: calc(1440 * var(--px));
+  top: calc(130 * var(--px));
+  width: calc(400 * var(--px));
+}
+.reading .artBottom {
+  left: calc(1400 * var(--px));
+  top: calc(700 * var(--px));
+  width: calc(440 * var(--px));
+}
+.reading .timer {
+  left: calc(96 * var(--px));
+  top: calc(890 * var(--px));
+}
+
+/* ── 4. Questions, stepping to the right ── */
+.questions h1 {
+  left: calc(84 * var(--px));
+  top: calc(72 * var(--px));
+  font-size: calc(260 * var(--px));
+}
+.questions ol {
+  left: calc(96 * var(--px));
+  top: calc(330 * var(--px));
+  right: calc(96 * var(--px));
+}
+.questions li {
+  height: calc(236 * var(--px));
+}
+.questions li:nth-child(2) {
+  margin-left: calc(292 * var(--px));
+}
+.questions li:nth-child(3) {
+  margin-left: calc(584 * var(--px));
+}
+.questions li p {
+  font-size: calc(52 * var(--px));
+  line-height: 1.25;
+}
+.questions li .reveal {
+  margin-top: calc(14 * var(--px));
+  font-size: calc(76 * var(--px));
+  font-weight: 700;
+}
+.questions .timer {
+  left: calc(1000 * var(--px));
+  top: calc(96 * var(--px));
+}
+
+/* ── 5. Timeline ── */
+.timeline .bar {
+  top: calc(480 * var(--px));
+  height: calc(190 * var(--px));
+}
+.timeline .time {
+  left: calc(1304 * var(--px));
+  top: calc(160 * var(--px));
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+  font-size: calc(285 * var(--px));
+  line-height: 0.82;
+}
+.timeline h1 {
+  left: calc(84 * var(--px));
+  top: calc(160 * var(--px));
+  font-size: calc(285 * var(--px));
+}
+.timeline .sentence {
+  left: calc(96 * var(--px));
+  top: calc(735 * var(--px));
+  font-size: calc(72 * var(--px));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.timeline .hebrew {
+  left: calc(96 * var(--px));
+  top: calc(880 * var(--px));
+  font-size: calc(60 * var(--px));
+}
+
+/* ── 6. Forms ── */
+.forms .row {
+  left: calc(96 * var(--px));
+  right: 0;
+}
+.forms .row:nth-of-type(1) {
+  top: calc(130 * var(--px));
+}
+.forms .row:nth-of-type(2) {
+  top: calc(410 * var(--px));
+}
+.forms .who {
+  font-size: calc(56 * var(--px));
+  font-weight: 600;
+  line-height: 1.1;
+}
+.forms .positive,
+.forms .negative {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.forms .positive {
+  font-size: calc(150 * var(--px));
+}
+.forms .negative {
+  position: absolute;
+  left: calc(1010 * var(--px));
+  top: calc(100 * var(--px));
+  font-size: calc(104 * var(--px));
+}
+.forms > .hebrew {
+  left: calc(96 * var(--px));
+  top: calc(710 * var(--px));
+  font-size: calc(48 * var(--px));
+}
+.forms .todo {
+  left: calc(96 * var(--px));
+  top: calc(850 * var(--px));
+  font-size: calc(48 * var(--px));
+}
+.forms .becomes {
+  display: inline;
+}
+.forms .timer {
+  left: calc(1400 * var(--px));
+  top: calc(840 * var(--px));
+}
+
+/* ── 7. Questions: a word moves ── */
+.stage.inversion .moving {
+  left: calc(84 * var(--px));
+  top: calc(120 * var(--px));
+  display: flex;
+  gap: 0.2em;
+  font-size: calc(168 * var(--px));
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-family: inherit;
+}
+.inversion .moving span {
+  display: inline-block;
+}
+/* was / were jumps over the subject instead of passing through it. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen .hop {
+    animation: hop 0.9s ease-in-out;
+  }
+}
+@keyframes hop {
+  30%,
+  60% {
+    transform: translateY(-65%);
+  }
+}
+.inversion > .hebrew {
+  left: calc(96 * var(--px));
+  top: calc(336 * var(--px));
+  font-size: calc(56 * var(--px));
+}
+.inversion .short {
+  left: calc(680 * var(--px));
+  top: calc(500 * var(--px));
+  display: flex;
+  gap: calc(90 * var(--px));
+  font-size: calc(84 * var(--px));
+  font-weight: 600;
+}
+.inversion .wh {
+  left: calc(96 * var(--px));
+  top: calc(690 * var(--px));
+}
+.inversion .wh p {
+  font-weight: 700;
+  font-size: calc(140 * var(--px));
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.inversion .wh .hebrew {
+  font-size: calc(56 * var(--px));
+}
+
+/* ── 8. Spelling ── */
+.spelling h1 {
+  left: calc(96 * var(--px));
+  top: calc(60 * var(--px));
+  font-size: calc(110 * var(--px));
+}
+.spelling ul {
+  left: calc(96 * var(--px));
+  right: calc(96 * var(--px));
+  top: calc(170 * var(--px));
+}
+.spelling li {
+  display: grid;
+  grid-template-columns: calc(500 * var(--px)) calc(180 * var(--px)) 1fr auto;
+  align-items: center;
+  height: calc(214 * var(--px));
+  font-weight: 700;
+  font-size: calc(165 * var(--px));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.spelling li .arrow {
+  width: calc(100 * var(--px));
+  height: calc(66 * var(--px));
+}
+.spelling li .hebrew {
+  font-family: var(--font-plex), sans-serif;
+  font-weight: 500;
+  font-size: calc(46 * var(--px));
+}
+
+/* ── 9, 10. Drill ── */
+.stage.drill h1 {
+  left: calc(84 * var(--px));
+  top: calc(150 * var(--px));
+  font-size: calc(290 * var(--px));
+  white-space: nowrap;
+  font-family: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.drill .drillAnswer {
+  left: calc(88 * var(--px));
+  top: calc(500 * var(--px));
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(290 * var(--px));
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.drill .drillTask {
+  left: calc(96 * var(--px));
+  top: calc(950 * var(--px));
+  font-size: calc(48 * var(--px));
+  font-weight: 500;
+}
+.drill .count {
+  left: calc(96 * var(--px));
+  top: calc(50 * var(--px));
+  font-size: calc(44 * var(--px));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.drill .fingers {
+  right: calc(96 * var(--px));
+  top: calc(640 * var(--px));
+  display: flex;
+  gap: calc(90 * var(--px));
+}
+.drill .fingers p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(18 * var(--px));
+  width: min-content;
+  min-width: calc(110 * var(--px));
+  font-size: calc(56 * var(--px));
+  font-weight: 700;
+}
+.drill .fingers p span {
+  flex-basis: 100%;
+}
+.drill .fingers i {
+  width: calc(44 * var(--px));
+  height: calc(190 * var(--px));
+  background: var(--ink);
+}
+.drill .drillList {
+  left: calc(96 * var(--px));
+  right: calc(96 * var(--px));
+  top: calc(170 * var(--px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: calc(50 * var(--px));
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(88 * var(--px));
+  line-height: 1.1;
+}
+
+/* ── 11, 13, 20, 22. Exercises: one calm layout ── */
+.exercise .bar,
+.gaps .bar {
+  top: calc(120 * var(--px));
+  height: calc(112 * var(--px));
+}
+.exercise .bar p,
+.gaps .bar p {
+  position: absolute;
+  left: calc(100vw + 740 * var(--px));
+  top: calc(16 * var(--px));
+  color: var(--ground);
+  font-size: calc(56 * var(--px));
+  font-weight: 600;
+  line-height: calc(80 * var(--px));
+}
+.stage.exercise,
+.stage.gaps {
+  --line-x: calc(680 * var(--px));
+}
+.side {
+  left: calc(88 * var(--px));
+  top: calc(262 * var(--px));
+  width: calc(560 * var(--px));
+}
+.side h1 {
+  text-wrap: balance;
+  margin-bottom: calc(34 * var(--px));
+  font-size: calc(190 * var(--px));
+}
+.side .instructions,
+.side .example {
+  font-size: calc(42 * var(--px));
+}
+.side .example {
+  margin-top: calc(24 * var(--px));
+  font-weight: 400;
+}
+.exercise .timer {
+  left: calc(96 * var(--px));
+  bottom: calc(24 * var(--px));
+}
+.items {
+  left: calc(740 * var(--px));
+  right: calc(60 * var(--px));
+  top: calc(270 * var(--px));
+  bottom: calc(50 * var(--px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  counter-reset: item;
+}
+.items li {
+  position: relative;
+  padding-left: calc(84 * var(--px));
+  font-size: calc(58 * var(--px));
+  font-weight: 500;
+  line-height: 1.2;
+  counter-increment: item;
+}
+.items li::before,
+.answers li::before,
+.key li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+}
+.items li::before {
+  top: 0;
+  font-size: calc(84 * var(--px));
+  line-height: calc(70 * var(--px));
+}
+.items .task {
+  font-size: calc(42 * var(--px));
+  font-weight: 400;
+}
+.gap {
+  display: inline-block;
+  min-width: 2.3em;
+  text-align: center;
+}
+.stage.gaps .side h1 {
+  font-family: inherit;
+  font-size: calc(130 * var(--px));
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ── 12, 14. Corrections ── */
+.answers h1 {
+  left: calc(84 * var(--px));
+  top: calc(64 * var(--px));
+  font-size: calc(230 * var(--px));
+}
+.answers ol {
+  left: calc(96 * var(--px));
+  right: calc(60 * var(--px));
+  top: calc(280 * var(--px));
+  bottom: calc(50 * var(--px));
+  display: flex;
+  flex-direction: column;
+  counter-reset: item;
+}
+.answers li {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: calc(1040 * var(--px)) 1fr;
+  align-items: center;
+  padding-left: calc(110 * var(--px));
+  counter-increment: item;
+  font-size: calc(62 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.answers ol[data-short] li {
+  display: flex;
+  font-size: calc(92 * var(--px));
+}
+.answers li::before {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(120 * var(--px));
+  line-height: 1;
+}
+.answers .why {
+  font-size: calc(42 * var(--px));
+  font-weight: 400;
+}
+
+/* ── 15. Roles ── */
+.roles h1 {
+  left: calc(80 * var(--px));
+  top: calc(60 * var(--px));
+  font-size: calc(330 * var(--px));
+}
+.stage.roles {
+  --line-x: calc(1118 * var(--px));
+}
+.roles .line {
+  top: calc(370 * var(--px));
+}
+.roles .role {
+  left: calc(96 * var(--px));
+  top: calc(372 * var(--px));
+  width: calc(980 * var(--px));
+  font-size: calc(56 * var(--px));
+  line-height: 1.22;
+}
+.roles .role:nth-of-type(3) {
+  left: calc(1166 * var(--px));
+  width: calc(700 * var(--px));
+}
+.roles .role h2 {
+  display: flex;
+  align-items: baseline;
+  gap: calc(32 * var(--px));
+  margin-bottom: calc(26 * var(--px));
+  font-size: calc(120 * var(--px));
+}
+.roles .role h2 .hebrew {
+  font-family: var(--font-plex), sans-serif;
+  font-size: calc(48 * var(--px));
+  font-weight: 500;
+}
+.roles .role p {
+  margin-bottom: calc(20 * var(--px));
+  text-wrap: balance;
+}
+.roles .rule {
+  left: calc(660 * var(--px));
+  top: calc(942 * var(--px));
+  width: calc(420 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.roles .timer {
+  left: calc(96 * var(--px));
+  top: calc(900 * var(--px));
+}
+
+/* ── 16. Report ── */
+.stage.report h1 {
+  left: calc(84 * var(--px));
+  top: calc(130 * var(--px));
+  width: calc(1700 * var(--px));
+  font-size: calc(160 * var(--px));
+  font-family: inherit;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.report .bar {
+  top: calc(760 * var(--px));
+  height: calc(70 * var(--px));
+}
+.report .line {
+  top: calc(760 * var(--px));
+}
+.report .instructions {
+  left: calc(96 * var(--px));
+  top: calc(862 * var(--px));
+  font-size: calc(46 * var(--px));
+  line-height: 1.32;
+}
+.report .timer {
+  left: calc(1310 * var(--px));
+  top: calc(870 * var(--px));
+}
+
+/* ── 17. Work plan ── */
+.workplan h1 {
+  left: calc(84 * var(--px));
+  top: calc(80 * var(--px));
+  width: calc(700 * var(--px));
+  font-size: calc(210 * var(--px));
+}
+.workplan > .rule {
+  left: calc(96 * var(--px));
+  top: calc(460 * var(--px));
+  width: calc(760 * var(--px));
+  font-size: calc(46 * var(--px));
+  font-weight: 500;
+}
+.workplan .timer {
+  left: calc(860 * var(--px));
+  top: calc(110 * var(--px));
+  gap: calc(40 * var(--px));
+}
+.workplan .digits {
+  min-width: 1.5em;
+  font-size: calc(480 * var(--px));
+}
+.workplan .timer[data-over] .digits {
+  min-width: 0;
+}
+.workplan .timerButtons {
+  flex-direction: column;
+}
+.plan {
+  left: 0;
+  right: 0;
+  top: calc(630 * var(--px));
+  display: grid;
+  gap: calc(10 * var(--px));
+}
+.plan p {
+  height: calc(170 * var(--px));
+  padding-left: calc(40 * var(--px));
+  background: var(--ink);
+  color: var(--ground);
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+  font-size: calc(180 * var(--px));
+  line-height: calc(178 * var(--px));
+}
+.plan p:first-child {
+  margin-left: -100vw;
+  padding-left: calc(100vw + 96 * var(--px));
+}
+.plan p:nth-last-child(2) {
+  margin-right: -100vw;
+}
+.plan p span {
+  margin-left: 0.2em;
+  font-family: var(--font-plex), sans-serif;
+  font-size: calc(44 * var(--px));
+  font-weight: 600;
+  vertical-align: 0.6em;
+}
+.plan i {
+  position: absolute;
+  top: calc(-40 * var(--px));
+  bottom: calc(-40 * var(--px));
+  width: calc(14 * var(--px));
+  background: var(--ink);
+  border: solid var(--ground);
+  border-width: 0 calc(4 * var(--px));
+}
+.tasks {
+  left: 0;
+  right: 0;
+  top: calc(836 * var(--px));
+  display: grid;
+  gap: calc(10 * var(--px));
+  font-size: calc(44 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tasks p {
+  padding: 0 calc(20 * var(--px)) 0 calc(40 * var(--px));
+}
+.tasks p:first-child {
+  padding-left: calc(96 * var(--px));
+}
+.finished {
+  left: calc(96 * var(--px));
+  top: calc(974 * var(--px));
+  font-size: calc(42 * var(--px));
+}
+
+/* ── 18, 19. Answer key ── */
+.key h1 {
+  left: calc(84 * var(--px));
+  top: calc(64 * var(--px));
+  font-size: calc(260 * var(--px));
+}
+.key .check {
+  left: calc(740 * var(--px));
+  top: calc(200 * var(--px));
+  font-size: calc(48 * var(--px));
+  font-weight: 500;
+}
+.key ol {
+  left: calc(96 * var(--px));
+  right: calc(60 * var(--px));
+  top: calc(310 * var(--px));
+  bottom: calc(50 * var(--px));
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 1fr 1fr;
+  counter-reset: item;
+}
+.key li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: calc(130 * var(--px));
+  counter-increment: item;
+  font-size: calc(80 * var(--px));
+  font-weight: 600;
+  line-height: 1;
+  white-space: pre;
+}
+.key li::before {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(130 * var(--px));
+}
+
+/* ── 21. Finale ── */
+.finale .bar {
+  top: calc(930 * var(--px));
+  bottom: -100vh;
+}
+.finale .line {
+  display: none;
+}
+.finale h1 {
+  left: calc(80 * var(--px));
+  top: calc(190 * var(--px));
+  font-size: calc(270 * var(--px));
+}
+.finale h1 span {
+  display: block;
+}
+.finale .art {
+  left: calc(1010 * var(--px));
+  top: calc(240 * var(--px));
+  width: calc(900 * var(--px));
+}
+
+/* ── The projected screen ── */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  cursor: none;
+  user-select: none;
+}
+.screen.awake {
+  cursor: default;
+}
+.screen > .fit {
+  width: min(100vw, 177.778vh);
+}
+.screen :focus-visible,
+.overview :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.controls {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  background: var(--ground);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.awake .controls,
+.controls:focus-within {
+  opacity: 1;
+}
+.controls a,
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.controls a:hover,
+.controls button:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+.controls svg {
+  width: 18px;
+  height: 18px;
+}
+.controls p {
+  padding: 0 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
+  padding: 4vh 5vw;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-plex), sans-serif;
+  text-align: left;
+  cursor: default;
+}
+.overview ol {
+  columns: 3;
+  column-gap: 4vw;
+}
+.overview button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  width: 100%;
+  padding: 1.4vh 0.4em;
+  font-size: max(16px, min(1.45vw, 2.6vh));
+  line-height: 1.2;
+  text-align: left;
+  break-inside: avoid;
+  cursor: pointer;
+}
+.overview li {
+  break-inside: avoid;
+}
+.overview b {
+  min-width: 1.1em;
+  font-family: var(--font-poster), sans-serif;
+  font-size: 2.5em;
+  line-height: 0.9;
+}
+.overview button:hover,
+.overview button[aria-current] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.overview small {
+  margin-left: auto;
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.overview > p {
+  margin-top: 3vh;
+  font-size: max(14px, min(1.1vw, 2vh));
+}
+
+/* ── Slides on paper / PDF ── */
+.printed {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.sheet {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 960px);
+  margin: 0 auto 24px;
+}
+@media print {
+  .sheet {
+    width: 100%;
+    margin: 0;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+}
+
+/* Two classes, to win over the toggle's own utilities. */
+.controls .theme {
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}

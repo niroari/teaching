@@ -59,6 +59,16 @@ const ENGLISH_SECTIONS = [
     category: "מצגות"
   },
   {
+    slug: "past-progressive",
+    title: "Past Progressive · עבר מתמשך",
+    desc: "שיעור של 90 דקות לכיתה ח׳: מה קרה אתמול בשמונה בערב, ומי אכל את העוגה של אבא. כולל חלון מורה, דף עבודה ומפתח תשובות.",
+    image: "/images/past-progressive.jpg",
+    alt: "פרוסות של עוגת שוקולד על צלחת",
+    link: "/english/past-progressive",
+    badge: "מצגת",
+    category: "מצגות"
+  },
+  {
     slug: "opinion-writing",
     title: "How to Write an Opinion",
     desc: "מצגת לכיתה ח׳: איך מביעים דעה באנגלית, מנמקים אותה ומבנים פסקה לפי שיטת OREO.",

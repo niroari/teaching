@@ -1,0 +1,250 @@
+/* Printable pages: black on white in both themes. */
+.desk {
+  padding: 8px 16px 48px;
+  overflow-x: auto;
+}
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  min-height: 296mm;
+  margin: 0 auto 24px;
+  padding: 13mm 15mm 11mm;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-plex), sans-serif;
+  font-size: 12.5pt;
+  line-height: 1.45;
+  text-align: left;
+}
+.sheet h1,
+.task b {
+  font-family: var(--font-poster), sans-serif;
+  font-weight: 700;
+  line-height: 0.85;
+}
+.sheet i {
+  font-style: normal;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 7mm;
+}
+.head h1 {
+  font-size: 38pt;
+  white-space: nowrap;
+}
+.head p {
+  white-space: nowrap;
+}
+.head i {
+  display: inline-block;
+  width: 38mm;
+  margin-right: 3mm;
+  border-bottom: 0.3mm solid #000;
+}
+.head .short {
+  width: 16mm;
+  margin-right: 0;
+}
+
+/* The lesson's bar and line, in print. */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  margin-bottom: 3mm;
+  font-size: 13.5pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.task b {
+  display: grid;
+  place-items: center;
+  width: 25mm;
+  height: 12mm;
+  margin-left: -15mm;
+  padding-left: 8mm;
+  background: #000;
+  color: #fff;
+  font-size: 30pt;
+}
+.task small {
+  margin-left: auto;
+  font-size: 11pt;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.example {
+  margin-bottom: 1mm;
+}
+.lines {
+  margin-bottom: 7mm;
+  padding-left: 7mm;
+  list-style: decimal;
+  line-height: 2.6;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.blank {
+  display: inline-block;
+  width: 38mm;
+  border-bottom: 0.3mm solid #000;
+}
+.wide {
+  width: 52mm;
+}
+.nowrap sup {
+  margin-right: 0.6mm;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.storyTitle {
+  font-size: 13.5pt;
+  font-weight: 700;
+}
+.story {
+  line-height: 2.8;
+}
+
+.more {
+  margin-bottom: 0.5mm;
+}
+.writing {
+  margin-top: 1mm;
+  counter-reset: line;
+}
+.writing li {
+  position: relative;
+  height: 11.5mm;
+  margin-left: 7mm;
+  border-bottom: 0.3mm solid #000;
+  counter-increment: line;
+}
+.writing li::before {
+  content: counter(line) ".";
+  position: absolute;
+  bottom: -1mm;
+  left: -7mm;
+}
+.question {
+  display: flex;
+  align-items: flex-end;
+  gap: 3mm;
+  height: 13mm;
+  margin-bottom: 6mm;
+}
+.question i {
+  flex: 1;
+  margin-bottom: 1mm;
+  border-bottom: 0.3mm solid #000;
+}
+.checklist {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7mm;
+  font-size: 11.5pt;
+}
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+.checklist li::before {
+  content: "";
+  width: 4mm;
+  height: 4mm;
+  border: 0.35mm solid #000;
+}
+.extension {
+  font-weight: 700;
+}
+.rules i {
+  display: block;
+  height: 10.5mm;
+  border-bottom: 0.3mm solid #000;
+}
+.support {
+  margin-top: auto;
+}
+.fold {
+  margin: 0 -15mm 4mm;
+  padding: 1.5mm 15mm 0;
+  border-top: 0.4mm dashed #000;
+  font-size: 10.5pt;
+}
+.support > div {
+  display: flex;
+  gap: 10mm;
+}
+.support table {
+  border-collapse: collapse;
+}
+.support th,
+.support td {
+  padding: 1.6mm 3mm;
+  border: 0.3mm solid #000;
+  text-align: left;
+  white-space: nowrap;
+}
+.support th {
+  font-weight: 700;
+}
+.supportNote {
+  margin-top: 1.5mm;
+  font-size: 11pt;
+}
+
+/* ── Answer key ── */
+.answers {
+  display: block;
+  font-size: 11.5pt;
+}
+.answers h1 {
+  font-size: 40pt;
+}
+.answers h2 {
+  margin-bottom: 1mm;
+  font-weight: 700;
+}
+.hebrew {
+  margin: 2mm 0;
+  text-align: right;
+}
+.columns {
+  columns: 2;
+  column-gap: 10mm;
+  margin-top: 5mm;
+}
+.columns section {
+  margin-bottom: 5mm;
+  break-inside: avoid;
+}
+.columns ol {
+  padding-left: 7mm;
+  list-style: decimal;
+}
+
+@media print {
+  .desk {
+    padding: 0;
+    overflow: visible;
+  }
+  .sheet {
+    margin: 0;
+    break-after: page;
+  }
+  .sheet:last-child {
+    break-after: auto;
+  }
+  .answers {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+}

@@ -16,8 +16,8 @@ export type Layout =
   /** Click 1 colors the grammar inside the text. */
   | { kind: "reading"; heading: string; text: string; hebrew?: string; art: ArtName[] }
   | { kind: "questions"; heading: string; items: { q: string; a: string }[] }
-  /** Click 1 sends the bar across the line, click 2 explains it. */
-  | { kind: "timeline"; time: string; heading: string; sentence: string; hebrew: string }
+  /** A question about one moment. Click 1 sends the bar across the line, click 2 answers. */
+  | { kind: "timeline"; time: string; question: string[]; before: string; after: string; sentence: string; hebrew: string[] }
   /** Click 1 shows the negative, click 2 the pair task. */
   | { kind: "forms"; rows: { who: string; be: string; not: string; verb: string }[]; hebrew: string; pairTask: { instruction: string; example: string } }
   /** Click 1 moves was / were in front of the subject. */

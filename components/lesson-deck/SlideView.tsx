@@ -119,19 +119,25 @@ function LayoutView({ slide, layout, step, summary }: { slide: ShownSlide; layou
     case "timeline":
       return (
         <>
-          {step >= 1 && (
-            <MovingBar />
-          )}
+          <h1>
+            {layout.question.map((l) => (
+              <span key={l}>
+                <En text={l} />{" "}
+              </span>
+            ))}
+          </h1>
+          {step >= 1 && <MovingBar before={layout.before} after={layout.after} />}
           <Line />
           <p className={styles.time}>{layout.time}</p>
           {step >= 2 && (
-            <>
-              <h1>{layout.heading}</h1>
-              <p className={styles.sentence}>
+            <div className={styles.answer}>
+              <p>
                 <En text={layout.sentence} />
               </p>
-              <Hebrew text={layout.hebrew} />
-            </>
+              {layout.hebrew.map((l) => (
+                <Hebrew key={l} text={l} />
+              ))}
+            </div>
           )}
         </>
       );
@@ -462,7 +468,7 @@ function Bar() {
 }
 
 /** The same bar, passing through eight o'clock from left to right. */
-function MovingBar() {
+function MovingBar({ before, after }: { before: string; after: string }) {
   const still = useReducedMotionConfig();
   return (
     <motion.div
@@ -471,9 +477,14 @@ function MovingBar() {
       initial={still ? false : { clipPath: "inset(0 66.6% 0 0)" }}
       animate={{ clipPath: "inset(0 0% 0 0)" }}
       transition={{ duration: 5, ease: "linear" }}
-      aria-hidden
     >
-      <i className={styles.cut} />
+      <i className={styles.cut} aria-hidden />
+      <p className={styles.before}>
+        <Arrow /> {before}
+      </p>
+      <p className={styles.after}>
+        {after} <Arrow />
+      </p>
     </motion.div>
   );
 }

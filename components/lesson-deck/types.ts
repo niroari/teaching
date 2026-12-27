@@ -19,7 +19,7 @@ export type Layout =
   /** A question about one moment. Click 1 sends the bar across the line, click 2 answers. */
   | { kind: "timeline"; time: string; question: string[]; before: string; after: string; sentence: string; hebrew: string[] }
   /** Click 1 shows the negative, click 2 the pair task. */
-  | { kind: "forms"; rows: { who: string; be: string; not: string; verb: string }[]; hebrew: string; pairTask: { instruction: string; example: string } }
+  | { kind: "forms"; heading: string; rows: { who: string; be: string; not: string; verb: string }[]; hebrew: string; pairTask: { instruction: string; example: string } }
   /** Click 1 moves was / were in front of the subject. */
   | { kind: "inversion"; subject: string; be: string; rest: string; hebrew: string; answers: string[]; whQuestion: string; whHebrew: string }
   | { kind: "spelling"; heading: string; items: { base: string; form: string; hebrew: string }[] }

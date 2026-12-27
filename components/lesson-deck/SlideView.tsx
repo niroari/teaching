@@ -145,7 +145,7 @@ function LayoutView({ slide, layout, step, summary }: { slide: ShownSlide; layou
     case "forms":
       return (
         <>
-          <h1 className="sr-only">{slide.title}</h1>
+          <h1>{layout.heading}</h1>
           {layout.rows.map((row) => (
             <div key={row.who} className={styles.row}>
               <p className={styles.who}>{row.who}</p>

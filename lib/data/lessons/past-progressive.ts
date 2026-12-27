@@ -153,12 +153,13 @@ export const PAST_PROGRESSIVE: Lesson = {
     },
     {
       id: 6,
-      title: "The form",
+      title: "The rule",
       stage: "rule",
       minutes: [16, 20],
       timer: { seconds: 120, fromStep: 2 },
       layout: {
         kind: "forms",
+        heading: "The rule",
         rows: [
           { who: "I / he / she / it", be: "{was}", not: "{wasn't}", verb: "cook[ing]" },
           { who: "we / you / they", be: "{were}", not: "{weren't}", verb: "cook[ing]" },

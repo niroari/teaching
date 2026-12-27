@@ -417,15 +417,21 @@
 }
 
 /* ── Forms ── */
+.forms h1 {
+  left: calc(88 * var(--px));
+  top: calc(64 * var(--px));
+  font-size: calc(200 * var(--px));
+  white-space: nowrap;
+}
 .forms .row {
   left: calc(96 * var(--px));
   right: 0;
 }
 .forms .row:nth-of-type(1) {
-  top: calc(130 * var(--px));
+  top: calc(268 * var(--px));
 }
 .forms .row:nth-of-type(2) {
-  top: calc(410 * var(--px));
+  top: calc(510 * var(--px));
 }
 .forms .who {
   font-size: calc(56 * var(--px));
@@ -440,22 +446,22 @@
   white-space: nowrap;
 }
 .forms .positive {
-  font-size: calc(150 * var(--px));
+  font-size: calc(130 * var(--px));
 }
 .forms .negative {
   position: absolute;
   left: calc(1010 * var(--px));
-  top: calc(100 * var(--px));
-  font-size: calc(104 * var(--px));
+  top: calc(88 * var(--px));
+  font-size: calc(100 * var(--px));
 }
 .forms > .hebrew {
   left: calc(96 * var(--px));
-  top: calc(710 * var(--px));
+  top: calc(764 * var(--px));
   font-size: calc(48 * var(--px));
 }
 .forms .todo {
   left: calc(96 * var(--px));
-  top: calc(850 * var(--px));
+  top: calc(872 * var(--px));
   font-size: calc(48 * var(--px));
 }
 .forms .becomes {
@@ -463,7 +469,7 @@
 }
 .forms .timer {
   left: calc(1400 * var(--px));
-  top: calc(840 * var(--px));
+  top: calc(862 * var(--px));
 }
 
 /* ── Questions: a word moves ── */

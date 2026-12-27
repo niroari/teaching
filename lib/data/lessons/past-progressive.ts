@@ -6,7 +6,7 @@ export const PAST_PROGRESSIVE: Lesson = {
   path: "/english/past-progressive",
   exit: "/english",
   length: 90,
-  backup: 22,
+  backup: 23,
   stages: [
     { id: "opening", name: "Opening", minutes: [0, 6] },
     { id: "read", name: "Read and notice", minutes: [6, 14] },
@@ -240,9 +240,40 @@ export const PAST_PROGRESSIVE: Lesson = {
     },
     {
       id: 9,
+      title: "Now we practice",
+      stage: "check",
+      minutes: [24, 25],
+      layout: {
+        kind: "agenda",
+        heading: "Now we practice",
+        items: [
+          { what: "{was} or {were}", how: "with your fingers" },
+          { what: "verb + -[ing]", how: "in your notebook" },
+          { what: "Fix and change sentences", how: "with a partner" },
+          { what: "Ask and answer", how: "the alibi game" },
+          { what: "Write", how: "on your own" },
+        ],
+      },
+      notes: {
+        say: [
+          "You know the rule. Now we practice.",
+          "First we check together: was or were, and the -ing form.",
+          "Then you work with a partner, and we play a game.",
+          "At the end, you write on your own.",
+          "Ready? Show me one finger. Now two fingers.",
+        ],
+        students: "מקשיבים וקוראים את חמשת השלבים. בסוף כולם מרימים אצבע אחת ואז שתיים, כהכנה לשקף הבא.",
+        expect: ["כולם מרימים אצבעות יחד. אין כאן תשובה נכונה או שגויה."],
+        mistake: "תלמיד אומר שעוד לא הבין את הכלל. אומרים: `That's OK. We start together, step by step.`",
+        cut: "קוראים רק את הכותרת ואת השורה הראשונה, ועוברים הלאה.",
+        extra: ["השקף מודיע על המעבר מהסבר לתרגול. דקה אחת בלבד, בלי לחזור על הכלל."],
+      },
+    },
+    {
+      id: 10,
       title: "One finger or two?",
       stage: "check",
-      minutes: [24, 28],
+      minutes: [25, 28],
       layout: {
         kind: "drill",
         instruction: "Show your fingers.",
@@ -271,7 +302,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 10,
+      id: 11,
       title: "Write the -ing form",
       stage: "check",
       minutes: [28, 32],
@@ -297,7 +328,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 11,
+      id: 12,
       title: "Find and fix",
       stage: "pairs",
       minutes: [32, 36],
@@ -331,7 +362,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 12,
+      id: 13,
       title: "Find and fix: answers",
       stage: "pairs",
       minutes: [36, 38],
@@ -355,7 +386,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 13,
+      id: 14,
       title: "Change it",
       stage: "pairs",
       minutes: [38, 42],
@@ -388,7 +419,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 14,
+      id: 15,
       title: "Change it: answers",
       stage: "pairs",
       minutes: [42, 44],
@@ -411,7 +442,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 15,
+      id: 16,
       title: "The alibi",
       stage: "speaking",
       minutes: [44, 53],
@@ -443,7 +474,7 @@ export const PAST_PROGRESSIVE: Lesson = {
         mistake: "עונים במילה אחת: `Sleeping`. הבלש מבקש: `Full sentence, please! I was...`",
         cut: "3 דקות לכל תפקיד.",
         extra: [
-          "רושמים 3 טעויות נפוצות ששומעים, בלי שמות. הן ישמשו בשלב הבדיקה (שקפים 18 ו־19).",
+          "רושמים 3 טעויות נפוצות ששומעים, בלי שמות. הן ישמשו בשלב הבדיקה (שקפים 19 ו־20).",
           "אחרי הסיבוב הראשון מאפסים את הטיימר (R) ומפעילים שוב (T).",
           "אם מספר התלמידים אי־זוגי: שני בלשים וחשוד אחד.",
           "`alibi` = אליבי: הוכחה שהיית במקום אחר.",
@@ -451,7 +482,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 16,
+      id: 17,
       title: "Report",
       stage: "speaking",
       minutes: [53, 58],
@@ -476,7 +507,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 17,
+      id: 18,
       title: "Work on your own",
       stage: "independent",
       minutes: [58, 80],
@@ -504,14 +535,14 @@ export const PAST_PROGRESSIVE: Lesson = {
         cut: "לכל היותר 4 דקות פחות, על חשבון משימה C (3 משפטים במקום 5). לא יורדים מתחת ל־18 דקות.",
         extra: [
           "3 הדקות הראשונות: עוברים בין כולם ובודקים רק את A1 ואת A2. האם יש `was / were`? האם יש `-ing`?",
-          "קודם ניגשים לתלמידים שהתקשו בשקפים 9 ו־10, ואז למי שעוד לא כתב כלום.",
+          "קודם ניגשים לתלמידים שהתקשו בשקפים 10 ו־11, ואז למי שעוד לא כתב כלום.",
           "מי שלא זקוק לתמיכה מקפל לאחור את החלק התחתון של הדף לפני שמתחיל.",
           "בזמן משימה B מסתובבים שוב ומחפשים טעויות משותפות לשלב הבדיקה.",
         ],
       },
     },
     {
-      id: 18,
+      id: 19,
       title: "Task A: answers",
       stage: "review",
       minutes: [80, 83],
@@ -531,7 +562,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 19,
+      id: 20,
       title: "Task B: answers",
       stage: "review",
       minutes: [83, 86],
@@ -562,7 +593,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 20,
+      id: 21,
       title: "Exit ticket",
       stage: "exit",
       minutes: [86, 89],
@@ -586,7 +617,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       },
     },
     {
-      id: 21,
+      id: 22,
       title: "The end",
       stage: "exit",
       minutes: [89, 90],
@@ -602,12 +633,12 @@ export const PAST_PROGRESSIVE: Lesson = {
           "אחרי השיעור ממיינים את הפתקים לשלוש ערימות:",
           "מוכנים: 3 תשובות נכונות, או טעות כתיב אחת. בשיעור הבא מתחילים בכתיבה חופשית קצרה או עוזרים כמדריכים בזוגות.",
           "צריכים תרגול: תשובה אחת שגויה ב־`was / were` או ב־`-ing`. בשיעור הבא מקבלים 5 משפטי תרגול לפתיחה.",
-          "צריכים הוראה מחדש: 2 טעויות או יותר, או שחסר אחד משני החלקים. בשיעור הבא קבוצה קטנה איתך ל־10 דקות, עם שקפים 5, 6 ו־22.",
+          "צריכים הוראה מחדש: 2 טעויות או יותר, או שחסר אחד משני החלקים. בשיעור הבא קבוצה קטנה איתך ל־10 דקות, עם שקפים 5, 6 ו־23.",
         ],
       },
     },
     {
-      id: 22,
+      id: 23,
       title: "Backup: was or were?",
       stage: "check",
       minutes: [24, 32],
@@ -685,15 +716,15 @@ export const PAST_PROGRESSIVE: Lesson = {
       items: ["play[ing]", "writ[ing]", "runn[ing]", "ly[ing]"],
     },
     {
-      title: "Slide 9: One finger or two?",
+      title: "Slide 10: One finger or two?",
       items: ["I {was}", "my friends {were}", "the dog {was}", "you {were}", "Mom and Dad {were}", "it {was}"],
     },
     {
-      title: "Slide 10: The -ing form",
+      title: "Slide 11: The -ing form",
       items: ["mak[ing]", "swimm[ing]", "sitt[ing]", "study[ing]", "ly[ing]", "danc[ing]"],
     },
     {
-      title: "Slides 11–12: Find and fix",
+      title: "Slides 12–13: Find and fix",
       items: [
         "They {were} play[ing] outside.",
         "I {was} watch[ing] a movie at eight.",
@@ -703,7 +734,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       ],
     },
     {
-      title: "Slides 13–14: Change it",
+      title: "Slides 14–15: Change it",
       items: [
         "Mom {wasn't} cook[ing] dinner. / Mom {was not} cook[ing] dinner.",
         "{Were} they play[ing] a game?",
@@ -761,7 +792,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       ],
     },
     {
-      title: "Slide 20: Exit ticket",
+      title: "Slide 21: Exit ticket",
       items: [
         "They {were} cook[ing] when I came home.",
         "She {was} sitt[ing] near the door.",
@@ -769,7 +800,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       ],
     },
     {
-      title: "Slide 22: Backup",
+      title: "Slide 23: Backup",
       items: [
         "My sister {was} sing[ing].",
         "Tom and I {were} runn[ing].",

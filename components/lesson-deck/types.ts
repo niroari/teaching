@@ -23,6 +23,8 @@ export type Layout =
   /** Click 1 moves was / were in front of the subject. */
   | { kind: "inversion"; subject: string; be: string; rest: string; hebrew: string; answers: string[]; whQuestion: string; whHebrew: string }
   | { kind: "spelling"; heading: string; items: { base: string; form: string; hebrew: string }[] }
+  /** What is coming: each activity and how it is done. */
+  | { kind: "agenda"; heading: string; items: { what: string; how: string }[] }
   /** One item at a time: click for the answer, click for the next item. */
   | { kind: "drill"; instruction: string; fingers?: boolean; items: { prompt: string; answer: string }[] }
   | { kind: "exercise"; heading: string; frame?: string; instructions: string[]; example?: string; items: { text: string; task?: string }[] }

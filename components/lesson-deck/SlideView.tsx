@@ -235,6 +235,24 @@ function LayoutView({ slide, layout, step, summary }: { slide: ShownSlide; layou
         </>
       );
 
+    case "agenda":
+      return (
+        <>
+          <Line />
+          <h1>{layout.heading}</h1>
+          <ol>
+            {layout.items.map((item) => (
+              <li key={item.what}>
+                <p>
+                  <En text={item.what} />
+                </p>
+                <p className={styles.how}>{item.how}</p>
+              </li>
+            ))}
+          </ol>
+        </>
+      );
+
     case "drill": {
       if (summary) {
         return (

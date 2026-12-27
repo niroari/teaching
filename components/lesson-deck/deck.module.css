@@ -221,7 +221,7 @@
   opacity: 1;
 }
 
-/* ── 1. A moment ── */
+/* ── A moment ── */
 .moment .bar {
   top: calc(850 * var(--px));
   height: calc(130 * var(--px));
@@ -242,7 +242,7 @@
   font-size: calc(165 * var(--px));
 }
 
-/* ── 2. Headline ── */
+/* ── Headline ── */
 .headline .bar {
   top: calc(960 * var(--px));
   bottom: -100vh;
@@ -287,7 +287,7 @@
   top: calc(600 * var(--px));
 }
 
-/* ── 3. Reading ── */
+/* ── Reading ── */
 .reading h1 {
   left: calc(88 * var(--px));
   top: calc(72 * var(--px));
@@ -320,7 +320,7 @@
   top: calc(890 * var(--px));
 }
 
-/* ── 4. Questions, stepping to the right ── */
+/* ── Questions, stepping to the right ── */
 .questions h1 {
   left: calc(84 * var(--px));
   top: calc(72 * var(--px));
@@ -354,7 +354,7 @@
   top: calc(96 * var(--px));
 }
 
-/* ── 5. Timeline ── */
+/* ── Timeline ── */
 .timeline .bar {
   top: calc(480 * var(--px));
   height: calc(190 * var(--px));
@@ -416,7 +416,7 @@
   font-weight: 700;
 }
 
-/* ── 6. Forms ── */
+/* ── Forms ── */
 .forms .row {
   left: calc(96 * var(--px));
   right: 0;
@@ -466,7 +466,7 @@
   top: calc(840 * var(--px));
 }
 
-/* ── 7. Questions: a word moves ── */
+/* ── Questions: a word moves ── */
 .stage.inversion .moving {
   left: calc(84 * var(--px));
   top: calc(120 * var(--px));
@@ -520,7 +520,7 @@
   font-size: calc(56 * var(--px));
 }
 
-/* ── 8. Spelling ── */
+/* ── Spelling ── */
 .spelling h1 {
   left: calc(96 * var(--px));
   top: calc(60 * var(--px));
@@ -551,7 +551,46 @@
   font-size: calc(46 * var(--px));
 }
 
-/* ── 9, 10. Drill ── */
+/* ── Agenda: what is coming ── */
+.agenda h1 {
+  left: calc(84 * var(--px));
+  top: calc(110 * var(--px));
+  font-size: calc(260 * var(--px));
+  white-space: nowrap;
+}
+.stage.agenda {
+  --line-x: calc(1180 * var(--px));
+}
+.agenda .line {
+  top: calc(420 * var(--px));
+}
+.agenda ol {
+  left: calc(96 * var(--px));
+  right: calc(60 * var(--px));
+  top: calc(420 * var(--px));
+  bottom: calc(50 * var(--px));
+  display: flex;
+  flex-direction: column;
+  counter-reset: item;
+}
+.agenda li {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: calc(1034 * var(--px)) 1fr;
+  align-items: center;
+  padding-left: calc(110 * var(--px));
+  counter-increment: item;
+  font-size: calc(68 * var(--px));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.agenda .how {
+  font-size: calc(52 * var(--px));
+  font-weight: 400;
+}
+
+/* ── Drill ── */
 .stage.drill h1 {
   left: calc(84 * var(--px));
   top: calc(150 * var(--px));
@@ -619,7 +658,7 @@
   line-height: 1.1;
 }
 
-/* ── 11, 13, 20, 22. Exercises: one calm layout ── */
+/* ── Exercises: one calm layout ── */
 .exercise .bar,
 .gaps .bar {
   top: calc(120 * var(--px));
@@ -681,6 +720,7 @@
 }
 .items li::before,
 .answers li::before,
+.agenda li::before,
 .key li::before {
   content: counter(item);
   position: absolute;
@@ -709,7 +749,7 @@
   letter-spacing: -0.02em;
 }
 
-/* ── 12, 14. Corrections ── */
+/* ── Corrections ── */
 .answers h1 {
   left: calc(84 * var(--px));
   top: calc(64 * var(--px));
@@ -740,7 +780,8 @@
   display: flex;
   font-size: calc(92 * var(--px));
 }
-.answers li::before {
+.answers li::before,
+.agenda li::before {
   top: 50%;
   transform: translateY(-50%);
   font-size: calc(120 * var(--px));
@@ -751,7 +792,7 @@
   font-weight: 400;
 }
 
-/* ── 15. Roles ── */
+/* ── Roles ── */
 .roles h1 {
   left: calc(80 * var(--px));
   top: calc(60 * var(--px));
@@ -803,7 +844,7 @@
   top: calc(900 * var(--px));
 }
 
-/* ── 16. Report ── */
+/* ── Report ── */
 .stage.report h1 {
   left: calc(84 * var(--px));
   top: calc(130 * var(--px));
@@ -832,7 +873,7 @@
   top: calc(870 * var(--px));
 }
 
-/* ── 17. Work plan ── */
+/* ── Work plan ── */
 .workplan h1 {
   left: calc(84 * var(--px));
   top: calc(80 * var(--px));
@@ -923,7 +964,7 @@
   font-size: calc(42 * var(--px));
 }
 
-/* ── 18, 19. Answer key ── */
+/* ── Answer key ── */
 .key h1 {
   left: calc(84 * var(--px));
   top: calc(64 * var(--px));
@@ -962,7 +1003,7 @@
   font-size: calc(130 * var(--px));
 }
 
-/* ── 21. Finale ── */
+/* ── Finale ── */
 .finale .bar {
   top: calc(930 * var(--px));
   bottom: -100vh;

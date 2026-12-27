@@ -56,16 +56,15 @@ interface LinkCardProps {
   /** Gives this card its own accent color (home page, mixed lists). */
   subject?: string;
   className?: string;
+  /** Extra links under the card (worksheet, answer key…). They sit outside the main link. */
+  actions?: React.ReactNode;
 }
 
 /** The site's card: optional photo, title, description, call to action. The whole card is the link. */
-export function LinkCard({ href, title, description, subtitle, meta, cta, image, imageAlt, priority, subject, className = "" }: LinkCardProps) {
-  return (
-    <Link
-      href={href}
-      data-subject={subject}
-      className={`group flex flex-col overflow-hidden rounded-lg border border-line bg-card transition-colors hover:border-line-strong ${className}`}
-    >
+export function LinkCard({ href, title, description, subtitle, meta, cta, image, imageAlt, priority, subject, className = "", actions }: LinkCardProps) {
+  const frame = `flex flex-col overflow-hidden rounded-lg border border-line bg-card transition-colors hover:border-line-strong ${className}`;
+  const content = (
+    <>
       {image && <Photo src={image} alt={imageAlt} priority={priority} />}
       <div className="flex flex-1 flex-col p-5">
         {meta && <div className="mb-2.5 flex flex-wrap items-center gap-1.5">{meta}</div>}
@@ -79,7 +78,23 @@ export function LinkCard({ href, title, description, subtitle, meta, cta, image,
           </span>
         )}
       </div>
-    </Link>
+    </>
+  );
+
+  if (!actions) {
+    return (
+      <Link href={href} data-subject={subject} className={`group ${frame}`}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <div data-subject={subject} className={frame}>
+      <Link href={href} className="group flex flex-1 flex-col">
+        {content}
+      </Link>
+      <div className="grid grid-cols-2 gap-2 border-t border-line p-5">{actions}</div>
+    </div>
   );
 }
 

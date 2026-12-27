@@ -1,13 +1,34 @@
 "use client";
 
 import React from "react";
-import { Presentation, Gamepad2, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { FileText, Gamepad2, Images, KeyRound, MonitorPlay, Presentation, Sparkles, type LucideIcon } from "lucide-react";
 import PageShell from "@/components/site/PageShell";
 import PageHeader from "@/components/site/PageHeader";
-import { Badge, LinkCard } from "@/components/site/ui";
+import { Badge, LinkCard, btn } from "@/components/site/ui";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 
-const ENGLISH_SECTIONS = [
+interface Material {
+  label: string;
+  link: string;
+  icon: LucideIcon;
+  teacherOnly?: boolean;
+}
+
+interface Section {
+  slug: string;
+  title: string;
+  desc: string;
+  image: string;
+  alt: string;
+  link: string;
+  badge: string;
+  category: string;
+  /** Buttons on the card for pages that go with the lesson. */
+  materials?: Material[];
+}
+
+const ENGLISH_SECTIONS: Section[] = [
   {
     slug: "crossword-clash",
     title: "Crossword Clash",
@@ -61,12 +82,18 @@ const ENGLISH_SECTIONS = [
   {
     slug: "past-progressive",
     title: "Past Progressive · עבר מתמשך",
-    desc: "שיעור של 90 דקות לכיתה ח׳: מה קרה אתמול בשמונה בערב, ומי אכל את העוגה של אבא. כולל חלון מורה, דף עבודה ומפתח תשובות.",
+    desc: "שיעור של 90 דקות לכיתה ח׳: מה קרה אתמול בשמונה בערב, ומי אכל את העוגה של אבא.",
     image: "/images/past-progressive.jpg",
     alt: "פרוסות של עוגת שוקולד על צלחת",
     link: "/english/past-progressive",
     badge: "מצגת",
-    category: "מצגות"
+    category: "מצגות",
+    materials: [
+      { label: "דף עבודה", link: "/english/past-progressive/worksheet", icon: FileText },
+      { label: "מפתח תשובות", link: "/english/past-progressive/key", icon: KeyRound, teacherOnly: true },
+      { label: "חלון מורה", link: "/english/past-progressive/teacher", icon: MonitorPlay, teacherOnly: true },
+      { label: "כל השקפים", link: "/english/past-progressive/slides", icon: Images, teacherOnly: true }
+    ]
   },
   {
     slug: "opinion-writing",
@@ -91,7 +118,7 @@ const ENGLISH_SECTIONS = [
 ];
 
 export default function EnglishHubPage() {
-  const { canSee } = useVisibility();
+  const { canSee, bypass } = useVisibility();
 
   const CATEGORIES = [
     {
@@ -154,6 +181,14 @@ export default function EnglishHubPage() {
                     description={sec.desc}
                     meta={<Badge>{sec.badge}</Badge>}
                     cta="לפעילות"
+                    actions={sec.materials
+                      ?.filter((m) => bypass || !m.teacherOnly)
+                      .map((m) => (
+                        <Link key={m.link} href={m.link} className={`${btn.secondary} whitespace-nowrap px-1! gap-1.5! only:col-span-2`}>
+                          <m.icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
+                          {m.label}
+                        </Link>
+                      ))}
                   />
                 ))}
               </div>

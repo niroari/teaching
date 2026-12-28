@@ -96,6 +96,8 @@ export interface Lesson {
   /** Where the lesson lives, and where "exit" leads. */
   path: string;
   exit: string;
+  /** The open copy under /share: no way into the site, no teacher pages. */
+  shared?: boolean;
   length: number;
   stages: Stage[];
   slides: Slide[];
@@ -105,12 +107,12 @@ export interface Lesson {
   key: KeySection[];
 }
 
-export type ShownLesson = Pick<Lesson, "id" | "title" | "path" | "exit" | "length" | "stages" | "backup"> & {
+export type ShownLesson = Pick<Lesson, "id" | "title" | "path" | "exit" | "shared" | "length" | "stages" | "backup"> & {
   slides: ShownSlide[];
 };
 
 export function withoutNotes(lesson: Lesson): ShownLesson {
-  const { id, title, path, exit, length, stages, backup } = lesson;
+  const { id, title, path, exit, shared, length, stages, backup } = lesson;
   const slides = lesson.slides.map(({ id, title, stage, minutes, dark, timer, layout }) => ({
     id,
     title,
@@ -120,7 +122,12 @@ export function withoutNotes(lesson: Lesson): ShownLesson {
     timer,
     layout,
   }));
-  return { id, title, path, exit, length, stages, backup, slides };
+  return { id, title, path, exit, shared, length, stages, backup, slides };
+}
+
+/** The same lesson at its open address. */
+export function sharedCopy(lesson: Lesson): Lesson {
+  return { ...lesson, path: `/share/${lesson.id}`, shared: true };
 }
 
 /** How many clicks a slide takes before the next one. */

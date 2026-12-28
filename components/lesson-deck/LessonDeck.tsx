@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "framer-motion";
-import { ChevronLeft, ChevronRight, LayoutList, LogOut, Maximize2, NotebookText } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileText, LayoutList, LogOut, Maximize2, NotebookText } from "lucide-react";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 import Overview from "./Overview";
@@ -31,7 +31,8 @@ function slideInAddress(lesson: ShownLesson) {
 
 export default function LessonDeck({ lesson }: { lesson: ShownLesson }) {
   const { state, actions } = useLessonState(lesson);
-  const { bypass: teacher } = useVisibility();
+  const { bypass } = useVisibility();
+  const teacher = bypass && !lesson.shared;
   const [overview, setOverview] = useState(false);
   const [awake, setAwake] = useState(false);
   const opened = useRef(false);
@@ -104,9 +105,15 @@ export default function LessonDeck({ lesson }: { lesson: ShownLesson }) {
           </main>
 
           <nav className={styles.controls} aria-label="Presentation controls">
-            <Link href={lesson.exit} title="יציאה" aria-label="Exit">
-              <LogOut strokeWidth={1.75} aria-hidden />
-            </Link>
+            {lesson.shared ? (
+              <Link href={`${lesson.path}/worksheet`} target="_blank" title="דף עבודה" aria-label="Worksheet">
+                <FileText strokeWidth={1.75} aria-hidden />
+              </Link>
+            ) : (
+              <Link href={lesson.exit} title="יציאה" aria-label="Exit">
+                <LogOut strokeWidth={1.75} aria-hidden />
+              </Link>
+            )}
             <ThemeToggle className={styles.theme} />
             {teacher && (
               <button type="button" onClick={openTeacher} title="חלון מורה (N)" aria-label="Teacher window">

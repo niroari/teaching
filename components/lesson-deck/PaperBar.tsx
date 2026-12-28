@@ -6,12 +6,12 @@ import { btn } from "@/components/site/ui";
 import { useVisibility } from "@/lib/context/VisibilityContext";
 
 /** Top line of the printable pages. Not printed. */
-export default function PaperBar({ path, children }: { path: string; children?: React.ReactNode }) {
+export default function PaperBar({ path, shared, children }: { path: string; shared?: boolean; children?: React.ReactNode }) {
   const { bypass } = useVisibility();
   const links = [
     ["", "למצגת"],
     ["/worksheet", "דף עבודה"],
-    ...(bypass
+    ...(bypass && !shared
       ? [
           ["/key", "מפתח תשובות"],
           ["/slides", "כל השקפים"],

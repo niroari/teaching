@@ -6,12 +6,12 @@ import styles from "./paper.module.css";
 const A4 = "@page { size: A4; margin: 0 }";
 
 /** Two A4 pages, black and white. */
-export default function Worksheet({ lesson }: { lesson: Pick<Lesson, "title" | "path" | "worksheet"> }) {
+export default function Worksheet({ lesson }: { lesson: Pick<Lesson, "title" | "path" | "shared" | "worksheet"> }) {
   const { title, a, b, c, extension, support } = lesson.worksheet;
   return (
     <div className="min-h-screen bg-canvas print:min-h-0 print:bg-white">
       <style>{A4}</style>
-      <PaperBar path={lesson.path} />
+      <PaperBar path={lesson.path} shared={lesson.shared} />
       <div dir="ltr" lang="en" className={styles.desk}>
         <section className={styles.sheet}>
           <header className={styles.head}>

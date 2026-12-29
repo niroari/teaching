@@ -2,7 +2,8 @@
 
 import { LayoutGroup, motion, useReducedMotionConfig } from "framer-motion";
 import Art from "./Art";
-import { En, He } from "./Markup";
+import ElevatorSlide from "./elevator/ElevatorSlide";
+import { Arrow, En, Hebrew } from "./Markup";
 import Timer, { useCountdown } from "./Timer";
 import type { Layout, ShownLesson, ShownSlide } from "./types";
 import styles from "./deck.module.css";
@@ -21,16 +22,24 @@ interface Props {
  */
 export default function SlideView({ lesson, slide, step, summary = false }: Props) {
   const stage = lesson.stages.find((s) => s.id === slide.stage);
+  const { layout } = slide;
+  if (layout.kind === "elevator") {
+    return (
+      <div className={styles.frame}>
+        <ElevatorSlide key={slide.id} lesson={lesson} slide={slide} view={layout.view} step={step} summary={summary} />
+      </div>
+    );
+  }
   return (
     <div className={styles.frame}>
       <section
         key={slide.id}
         dir="ltr"
         lang="en"
-        className={`${styles.stage} ${styles[slide.layout.kind]} ${slide.dark ? styles.dark : ""}`}
+        className={`${styles.stage} ${styles[layout.kind]} ${slide.dark ? styles.dark : ""}`}
         aria-label={slide.title}
       >
-        <LayoutView slide={slide} layout={slide.layout} step={step} summary={summary} />
+        <LayoutView slide={slide} layout={layout} step={step} summary={summary} />
         {stage && (
           <p className={styles.marker}>
             {stage.name} <span>{slide.id === lesson.backup ? "backup" : `${stage.minutes[0]}–${stage.minutes[1]} min`}</span>
@@ -41,7 +50,7 @@ export default function SlideView({ lesson, slide, step, summary = false }: Prop
   );
 }
 
-function LayoutView({ slide, layout, step, summary }: { slide: ShownSlide; layout: Layout; step: number; summary: boolean }) {
+function LayoutView({ slide, layout, step, summary }: { slide: ShownSlide; layout: Exclude<Layout, { kind: "elevator" }>; step: number; summary: boolean }) {
   const timer = slide.timer && step >= (slide.timer.fromStep ?? 0) && <Timer slideId={slide.id} seconds={slide.timer.seconds} />;
 
   switch (layout.kind) {
@@ -521,14 +530,6 @@ function Frame({ text }: { text?: string }) {
   ) : null;
 }
 
-function Hebrew({ text }: { text: string }) {
-  return (
-    <span dir="rtl" lang="he" className={styles.hebrew}>
-      <He text={text} />
-    </span>
-  );
-}
-
 function Instructions({ lines }: { lines: string[] }) {
   return (
     <div className={styles.instructions}>
@@ -536,14 +537,6 @@ function Instructions({ lines }: { lines: string[] }) {
         <p key={l}>{l}</p>
       ))}
     </div>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg className={styles.arrow} viewBox="0 0 60 40" role="img" aria-label="becomes">
-      <path d="M0 20H56M40 4l16 16-16 16" fill="none" stroke="currentColor" strokeWidth="5" />
-    </svg>
   );
 }
 

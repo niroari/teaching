@@ -22,11 +22,11 @@ export default function Worksheet({ lesson }: { lesson: Pick<Lesson, "title" | "
           </header>
 
           <Task name="A" minutes={a.minutes} instruction={a.instruction} />
-          <p className={styles.example}>Example: {a.example}</p>
+          <p className={styles.example}>Example: <Blanks text={a.example} /></p>
           <ol className={styles.lines}>
             {a.items.map((item) => (
               <li key={item.text}>
-                <Blanks text={item.text} wide /> ({item.verb})
+                <Blanks text={item.text} wide /> <span className={styles.nowrap}>({item.verb})</span>
               </li>
             ))}
           </ol>
@@ -47,14 +47,16 @@ export default function Worksheet({ lesson }: { lesson: Pick<Lesson, "title" | "
           ))}
           <ol className={styles.writing}>
             {Array.from({ length: c.sentences }, (_, i) => (
-              <li key={i} />
+              <li key={i} data-prompted={c.prompts ? "" : undefined}>
+                {c.prompts?.[i]}
+              </li>
             ))}
           </ol>
           <p className={styles.question}>
-            My question <i />
+            {c.question ?? "My question"} <i />
           </p>
 
-          <ul className={styles.checklist}>
+          <ul className={styles.checklist} data-long={c.checklist.some((t) => t.length > 40) || undefined}>
             {c.checklist.map((t) => (
               <li key={t}>{t}</li>
             ))}
@@ -68,7 +70,7 @@ export default function Worksheet({ lesson }: { lesson: Pick<Lesson, "title" | "
           </div>
 
           <footer className={styles.support}>
-            <p className={styles.fold}>Fold here. Open it if you need help.</p>
+            <p className={styles.fold}>{support.fold ?? "Fold here. Open it if you need help."}</p>
             <div>
               <table>
                 <tbody>
@@ -113,7 +115,8 @@ function Blanks({ text, numbered = false, wide = false }: { text: string; number
           <i className={`${styles.blank} ${wide ? styles.wide : ""}`} />
         </span>
       )}
-      {part}
+      {/* The words in brackets stay on one line. */}
+      {part.replace(/\([^)]*\)/g, (words) => words.replaceAll(" ", "\u00a0"))}
     </Fragment>
   ));
 }

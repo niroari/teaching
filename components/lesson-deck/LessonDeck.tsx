@@ -10,6 +10,7 @@ import Overview from "./Overview";
 import SlideView from "./SlideView";
 import { LiveTimer } from "./Timer";
 import type { ShownLesson } from "./types";
+import { LOOKS } from "./looks";
 import { useDeckKeys } from "./useDeckKeys";
 import { useLessonState } from "./useLessonState";
 import styles from "./deck.module.css";
@@ -97,7 +98,8 @@ export default function LessonDeck({ lesson }: { lesson: ShownLesson }) {
       <LiveTimer.Provider value={live}>
         <div
           dir="ltr"
-          className={`${styles.screen} ${slide.dark ? styles.dark : ""} ${awake || overview ? styles.awake : ""}`}
+          data-reversed={slide.dark || undefined}
+          className={`${styles.screen} ${slide.dark ? styles.dark : ""} ${LOOKS[lesson.look ?? "none"]} ${awake || overview ? styles.awake : ""}`}
           onMouseDown={keepFocus}
         >
           <main className={styles.fit} onClick={advance}>

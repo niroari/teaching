@@ -3,7 +3,7 @@ import { En, He } from "./Markup";
 import PaperBar from "./PaperBar";
 import styles from "./paper.module.css";
 
-export default function AnswerKey({ lesson }: { lesson: Pick<Lesson, "title" | "path" | "key"> }) {
+export default function AnswerKey({ lesson }: { lesson: Pick<Lesson, "title" | "path" | "key" | "keyNote"> }) {
   return (
     <div className="min-h-screen bg-canvas print:min-h-0 print:bg-white">
       <style>{"@page { size: A4; margin: 13mm 15mm }"}</style>
@@ -12,7 +12,7 @@ export default function AnswerKey({ lesson }: { lesson: Pick<Lesson, "title" | "
         <article className={`${styles.sheet} ${styles.answers}`}>
           <h1>{lesson.title}: answer key</h1>
           <p dir="rtl" lang="he" className={styles.hebrew}>
-            <He text="בכל התשובות מתקבלות גם הצורה הקצרה וגם המלאה: `wasn't` = `was not`, `weren't` = `were not`." />
+            <He text={lesson.keyNote} />
           </p>
           <div className={styles.columns}>
             {lesson.key.map((section) => (

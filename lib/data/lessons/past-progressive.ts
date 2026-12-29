@@ -707,6 +707,7 @@ export const PAST_PROGRESSIVE: Lesson = {
       note: "Do Tasks A and B. In Task C, write 3 sentences.",
     },
   },
+  keyNote: "בכל התשובות מתקבלות גם הצורה הקצרה וגם המלאה: `wasn't` = `was not`, `weren't` = `were not`.",
   key: [
     {
       title: "Slide 4: Look again",

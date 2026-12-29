@@ -96,6 +96,22 @@ const ENGLISH_SECTIONS: Section[] = [
     ]
   },
   {
+    slug: "modals",
+    title: "Modals: can, could, may, might",
+    desc: "שיעור של 90 דקות לכיתה ח׳: חמישה אנשים במעלית שלא זזה. מה הם יכולים לעשות, ומה אולי יקרה?",
+    image: "/images/modals.jpg",
+    alt: "שתי דלתות מעלית ממתכת זו לצד זו",
+    link: "/english/modals",
+    badge: "מצגת",
+    category: "מצגות",
+    materials: [
+      { label: "דף עבודה", link: "/english/modals/worksheet", icon: FileText },
+      { label: "מפתח תשובות", link: "/english/modals/key", icon: KeyRound, teacherOnly: true },
+      { label: "חלון מורה", link: "/english/modals/teacher", icon: MonitorPlay, teacherOnly: true },
+      { label: "כל השקפים", link: "/english/modals/slides", icon: Images, teacherOnly: true }
+    ]
+  },
+  {
     slug: "opinion-writing",
     title: "How to Write an Opinion",
     desc: "מצגת לכיתה ח׳: איך מביעים דעה באנגלית, מנמקים אותה ומבנים פסקה לפי שיטת OREO.",

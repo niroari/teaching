@@ -1,3 +1,5 @@
+import { elevatorClicks, elevatorPaperSteps, type ElevatorView } from "./elevator/types";
+
 /**
  * A lesson is data; the layouts in SlideView.tsx draw it.
  *
@@ -5,6 +7,7 @@
  *   {was}      was / were (cobalt)
  *   cook[ing]  the -ing ending (red, underlined)
  *   ___        a blank to fill in
+ *   In the elevator lesson {can} marks ability and <might> marks "not sure".
  * In Hebrew strings, `backticks` wrap English so the punctuation around it stays in place.
  */
 export type ArtName = "cake" | "radio" | "window" | "dog";
@@ -41,7 +44,9 @@ export type Layout =
   | { kind: "key"; heading: string; instruction: string; items: string[] }
   | { kind: "finale"; lines: string[]; art: ArtName }
   /** Sentences with a gap that fills in place, one per click. */
-  | { kind: "gaps"; heading: string; frame: string; items: { before: string; answer: string; after: string }[] };
+  | { kind: "gaps"; heading: string; frame: string; items: { before: string; answer: string; after: string }[] }
+  /** The slides of the elevator lesson (elevator/ElevatorSlide.tsx). */
+  | { kind: "elevator"; view: ElevatorView };
 
 export interface Notes {
   say: string[];
@@ -79,9 +84,9 @@ export interface Worksheet {
   title: string;
   a: { minutes: number; instruction: string; example: string; items: { text: string; verb: string }[] };
   b: { minutes: number; instruction: string; title: string; text: string };
-  c: { minutes: number; instructions: string[]; sentences: number; checklist: string[] };
+  c: { minutes: number; instructions: string[]; sentences: number; prompts?: string[]; question?: string; checklist: string[] };
   extension: string;
-  support: { table: [string, string][]; starters: string[]; note: string };
+  support: { table: [string, string][]; starters: string[]; note: string; fold?: string };
 }
 
 export interface KeySection {
@@ -93,6 +98,8 @@ export interface KeySection {
 export interface Lesson {
   id: string;
   title: string;
+  /** Its own palette and slides. Without it: the Past Progressive look. */
+  look?: "elevator";
   /** Where the lesson lives, and where "exit" leads. */
   path: string;
   exit: string;
@@ -104,15 +111,17 @@ export interface Lesson {
   /** Slide ids outside the normal order, opened with B or from the overview. */
   backup: number;
   worksheet: Worksheet;
+  /** Hebrew line at the top of the answer key. */
+  keyNote: string;
   key: KeySection[];
 }
 
-export type ShownLesson = Pick<Lesson, "id" | "title" | "path" | "exit" | "shared" | "length" | "stages" | "backup"> & {
+export type ShownLesson = Pick<Lesson, "id" | "title" | "look" | "path" | "exit" | "shared" | "length" | "stages" | "backup"> & {
   slides: ShownSlide[];
 };
 
 export function withoutNotes(lesson: Lesson): ShownLesson {
-  const { id, title, path, exit, shared, length, stages, backup } = lesson;
+  const { id, title, look, path, exit, shared, length, stages, backup } = lesson;
   const slides = lesson.slides.map(({ id, title, stage, minutes, dark, timer, layout }) => ({
     id,
     title,
@@ -122,7 +131,7 @@ export function withoutNotes(lesson: Lesson): ShownLesson {
     timer,
     layout,
   }));
-  return { id, title, path, exit, shared, length, stages, backup, slides };
+  return { id, title, look, path, exit, shared, length, stages, backup, slides };
 }
 
 /** The same lesson at its open address. */
@@ -148,7 +157,14 @@ export function clicksIn(layout: Layout): number {
     case "answers":
     case "gaps":
       return layout.items.length;
+    case "elevator":
+      return elevatorClicks(layout.view);
     default:
       return 0;
   }
+}
+
+/** On paper: the clicks that need a page of their own. Usually only the last one, with every answer. */
+export function paperSteps(layout: Layout): number[] {
+  return (layout.kind === "elevator" && elevatorPaperSteps(layout.view)) || [clicksIn(layout)];
 }

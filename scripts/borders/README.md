@@ -15,6 +15,7 @@ Same look and structure as `public/tectonics` (dark survey atlas, side panel, pr
 | `public/borders/worksheet.pdf` | Two-page worksheet for black-and-white printing, linked from the lesson card. Made from the quiz in `content.js`: after changing the quiz run `node scripts/borders/build_worksheet.mjs` (needs Google Chrome). |
 
 Visibility: content-registry item `enrichment.borders`, enabled for students in /admin.
+Open link that needs no account and ignores that setting: `/share/borders`.
 
 ## Updating the "today" station
 The situation changes. Update `updated`, the station `today` and the lines `l_gazay` / `l_leby` in `content.js`.

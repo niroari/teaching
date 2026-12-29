@@ -1,32 +1,5 @@
-import { ExternalLink } from "lucide-react";
-import ActivityBar from "@/components/site/ActivityBar";
-
-// The atlas itself is a self-contained static page in public/borders/ (its only home;
-// see scripts/borders/README.md). This page just frames it full-height.
-const ATLAS_SRC = "/borders/index.html";
+import BordersAtlas from "@/components/BordersAtlas";
 
 export default function BordersAtlasPage() {
-  return (
-    <div className="flex h-dvh flex-col bg-canvas text-fg">
-      <ActivityBar backHref="/enrichment" backLabel="חזרה להעשרה" title="גבולות ישראל" sticky={false}>
-        <a
-          href={ATLAS_SRC}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-subtle hover:text-fg"
-          title="פתיחת האטלס בלשונית נפרדת"
-        >
-          <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-          <span className="hidden sm:inline">פתיחה בלשונית נפרדת</span>
-        </a>
-      </ActivityBar>
-      <iframe
-        src={ATLAS_SRC}
-        title="גבולות ישראל: אטלס אינטראקטיבי מ-1947 ועד היום"
-        allow="fullscreen"
-        allowFullScreen
-        className="w-full flex-1 border-0"
-      />
-    </div>
-  );
+  return <BordersAtlas />;
 }

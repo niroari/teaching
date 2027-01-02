@@ -219,7 +219,10 @@ export default function Workspace({ team, theme: t, onLeave }: Props) {
   const stage = step >= 1 && step <= STAGES.length ? STAGES[step - 1] : null;
   const numbers = stage ? questionNumbers(stage) : new Map<string, number>();
 
-  const totalScore = RUBRIC.reduce((s, c) => s + (team.rubricScores?.[c.id] ?? 0), 0) + (team.bonus ?? 0);
+  const totalScore = Math.max(
+    0,
+    RUBRIC.reduce((s, c) => s + (team.rubricScores?.[c.id] ?? 0), 0) + (team.bonus ?? 0) - (team.latePenalty ?? 0),
+  );
 
   return (
     <div className="space-y-5">
@@ -300,6 +303,11 @@ export default function Workspace({ team, theme: t, onLeave }: Props) {
             <div className={`rounded-lg border px-3 py-2 ${t.soft}`}>
               בונוס: <b>{team.bonus ?? 0}</b> / {BONUS_MAX}
             </div>
+            {!!team.latePenalty && (
+              <div className={`rounded-lg border px-3 py-2 ${t.soft}`}>
+                הגשה מאוחרת: <b>הורדה של {team.latePenalty} נקודות</b>
+              </div>
+            )}
           </div>
           {team.feedbackTeacher && <p className="text-sm leading-relaxed whitespace-pre-wrap">{team.feedbackTeacher}</p>}
         </section>

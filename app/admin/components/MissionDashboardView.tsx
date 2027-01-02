@@ -23,6 +23,7 @@ import {
   conceptKey,
   BLANK_SOURCE_KEY,
   BONUS_MAX,
+  LATE_PENALTY,
   RUBRIC,
   SOURCES_KEY,
   STAGES,
@@ -173,6 +174,7 @@ export default function MissionDashboardView({
 
   const [scores, setScores] = useState<Record<string, string>>({});
   const [bonus, setBonus] = useState("");
+  const [late, setLate] = useState(false);
   const [stageFeedback, setStageFeedback] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState("");
   const [saving, setSaving] = useState(false);
@@ -290,6 +292,7 @@ export default function MissionDashboardView({
     setSelectedId(team.id);
     setScores(Object.fromEntries(RUBRIC.map((c) => [c.id, team.rubricScores?.[c.id] !== undefined ? String(team.rubricScores[c.id]) : ""])));
     setBonus(team.bonus ? String(team.bonus) : "");
+    setLate(Boolean(team.latePenalty));
     setStageFeedback(team.stageFeedback ?? {});
     setFeedback(team.feedbackTeacher ?? "");
     setSaved(false);
@@ -310,7 +313,11 @@ export default function MissionDashboardView({
   }, [teams, search, filter]);
 
   const clamp = (v: string, max: number) => Math.max(0, Math.min(max, Number(v) || 0));
-  const total = RUBRIC.reduce((s, c) => s + clamp(scores[c.id] ?? "", c.max), 0) + clamp(bonus, BONUS_MAX);
+  const latePenalty = late ? LATE_PENALTY : 0;
+  const total = Math.max(
+    0,
+    RUBRIC.reduce((s, c) => s + clamp(scores[c.id] ?? "", c.max), 0) + clamp(bonus, BONUS_MAX) - latePenalty,
+  );
 
   const selectedReview = selected ? reviews[selected.id] : undefined;
 
@@ -335,6 +342,7 @@ export default function MissionDashboardView({
     const patch = {
       rubricScores,
       bonus: clamp(bonus, BONUS_MAX),
+      latePenalty,
       stageFeedback,
       feedbackTeacher: feedback,
       scoreTeacher: total,
@@ -786,6 +794,15 @@ export default function MissionDashboardView({
                   <span className="text-2xl font-semibold text-purple-400">{total}</span>
                 </div>
               </div>
+              <label className="flex w-fit items-center gap-2 text-sm text-fg cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={late}
+                  onChange={(e) => setLate(e.target.checked)}
+                  className="h-4 w-4 accent-violet-600 cursor-pointer"
+                />
+                הגשה מאוחרת (הורדה של {LATE_PENALTY} נקודות)
+              </label>
               <textarea
                 rows={3}
                 value={feedback}
@@ -810,6 +827,7 @@ export default function MissionDashboardView({
             >
               <span className={`text-sm ${textMuted}`}>
                 סך הכול: <b className="text-purple-400 text-base">{total}</b>
+                {late && <span className="mr-2 text-[11px] text-danger">· כולל הורדה של {LATE_PENALTY} על איחור</span>}
                 {selectedReview && <span className="mr-2 text-[11px] text-purple-400">· טיוטת AI: {selectedReview.total}</span>}
               </span>
               <div className="flex items-center gap-2">

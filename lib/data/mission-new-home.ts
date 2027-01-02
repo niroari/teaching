@@ -583,6 +583,7 @@ export const RUBRIC: RubricCriterion[] = [
 ];
 
 export const BONUS_MAX = 5;
+export const LATE_PENALTY = 10;
 
 export const STORY = [
   "השנה היא 2080. סוכנות החלל מחפשת מקום להקים בו את היישוב הראשון של בני אדם מחוץ לכדור הארץ.",
@@ -621,6 +622,8 @@ export interface MissionTeam {
   status: "draft" | "submitted" | "graded";
   rubricScores?: Record<string, number>;
   bonus?: number;
+  /** Points taken off for a late submission (0 when on time). */
+  latePenalty?: number;
   stageFeedback?: Record<string, string>;
   scoreTeacher?: number | null;
   feedbackTeacher?: string | null;

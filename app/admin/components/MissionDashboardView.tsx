@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { collection, doc, getDocs, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { Timestamp, collection, doc, getDocs, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -351,7 +351,7 @@ export default function MissionDashboardView({
     setSaving(true);
     try {
       if (!demo) await updateDoc(doc(dbFirestore, TEAMS, selected.id), { ...patch, gradedAt: serverTimestamp() });
-      patchLocal(selected.id, patch);
+      patchLocal(selected.id, { ...patch, gradedAt: Timestamp.now() });
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch (err) {

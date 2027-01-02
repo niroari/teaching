@@ -630,6 +630,8 @@ export interface MissionTeam {
   createdAt?: { seconds: number } | null;
   updatedAt?: { seconds: number } | null;
   submittedAt?: { seconds: number } | null;
+  /** When the teacher last saved the grade. */
+  gradedAt?: { seconds: number } | null;
 }
 
 // Required answer keys for a question, used for progress and the pre-submit check.

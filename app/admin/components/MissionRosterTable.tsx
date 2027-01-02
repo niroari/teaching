@@ -9,13 +9,15 @@ import { useStoredValue } from "@/lib/hooks/useStoredValue";
 import { downloadXlsx } from "@/lib/xlsx";
 
 type Status = MissionTeam["status"];
-type Column = "name" | "class" | "status" | "score";
+type Column = "name" | "class" | "status" | "score" | "gradedAt";
+type Sort = "class" | "gradedAt";
 
 const COLUMNS: { id: Column; label: string; width: number }[] = [
   { id: "name", label: "שם התלמיד/ה", width: 26 },
   { id: "class", label: "כיתה", width: 10 },
   { id: "status", label: "מצב הגשה", width: 18 },
   { id: "score", label: "ציון", width: 10 },
+  { id: "gradedAt", label: "תאריך בדיקה", width: 18 },
 ];
 
 const STATUS: Record<Status, { label: string; tone: "neutral" | "warning" | "success" }> = {
@@ -32,7 +34,12 @@ interface Row {
   teamId: string;
   status: Status;
   score: number | null;
+  /** When the grade was last saved, in seconds. */
+  gradedAt: number | null;
 }
+
+const formatDate = (seconds: number) =>
+  new Date(seconds * 1000).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
 
 // The teacher's own wording for the export. Kept in this browser only; the
 // students' records are never changed.
@@ -70,6 +77,7 @@ export default function MissionRosterTable({
   const edits = useMemo(() => parseEdits(raw), [raw]);
   const [classFilter, setClassFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<Status | "all">("all");
+  const [sort, setSort] = useState<Sort>("class");
   const [showRemoved, setShowRemoved] = useState(false);
 
   const update = (change: (e: Edits) => Edits) => setRaw((prev) => JSON.stringify(change(parseEdits(prev))));
@@ -88,6 +96,7 @@ export default function MissionRosterTable({
             status: t.status,
             // A work returned for revision keeps its old score on the team; it is not final.
             score: t.status === "graded" ? t.scoreTeacher ?? null : null,
+            gradedAt: t.status === "graded" ? t.gradedAt?.seconds ?? null : null,
           })),
         )
         .sort(
@@ -112,11 +121,14 @@ export default function MissionRosterTable({
     return new Set([...count].filter(([, n]) => n > 1).map(([uid]) => uid));
   }, [rows]);
 
-  const shown = rows.filter(
+  const filtered = rows.filter(
     (r) =>
       (activeClass === "all" || r.studentClass === activeClass) &&
       (statusFilter === "all" || r.status === statusFilter),
   );
+  // Newest grades first, works without a grade last. The sort is stable, so ties keep the class and name order.
+  const shown =
+    sort === "gradedAt" ? [...filtered].sort((a, b) => (b.gradedAt ?? 0) - (a.gradedAt ?? 0)) : filtered;
 
   const header = (c: (typeof COLUMNS)[number]) => edits.headers[c.id]?.trim() || c.label;
   const nameOf = (r: Row) => edits.names[r.uid]?.trim() || r.name;
@@ -126,7 +138,7 @@ export default function MissionRosterTable({
     downloadXlsx(`mission-grades-${new Date().toISOString().slice(0, 10)}.xlsx`, {
       sheetName: "משימת בית חדש",
       headers: COLUMNS.map(header),
-      rows: shown.map((r) => [nameOf(r), r.studentClass, STATUS[r.status].label, r.score]),
+      rows: shown.map((r) => [nameOf(r), r.studentClass, STATUS[r.status].label, r.score, r.gradedAt && formatDate(r.gradedAt)]),
       widths: COLUMNS.map((c) => c.width),
     });
 
@@ -169,6 +181,13 @@ export default function MissionRosterTable({
               ))}
             </select>
           </label>
+          <label className="space-y-1 text-xs font-medium text-fg-muted">
+            <span className="block">סידור</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={`${inputClass} min-w-44`}>
+              <option value="class">לפי כיתה ושם</option>
+              <option value="gradedAt">לפי תאריך בדיקה, האחרונים קודם</option>
+            </select>
+          </label>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={onReload} className={btn.ghost}>
@@ -197,11 +216,11 @@ export default function MissionRosterTable({
         <EmptyState title="אין תלמידים להצגה" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-sm text-fg">
+          <table className="w-full min-w-[780px] text-sm text-fg">
             <thead>
               <tr className="border-b border-line-strong">
                 {COLUMNS.map((c) => (
-                  <th key={c.id} scope="col" className={`p-2 ${c.id === "name" ? "w-2/5" : ""}`}>
+                  <th key={c.id} scope="col" className={`p-2 ${c.id === "name" ? "w-1/3" : ""}`}>
                     <input
                       value={edits.headers[c.id] ?? c.label}
                       placeholder={c.label}
@@ -243,6 +262,9 @@ export default function MissionRosterTable({
                     <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
                   </td>
                   <td className="p-2 px-4 font-semibold tabular-nums">{r.score ?? <span className="text-fg-subtle">—</span>}</td>
+                  <td className="whitespace-nowrap p-2 px-4 tabular-nums text-fg-muted">
+                    {r.gradedAt ? formatDate(r.gradedAt) : <span className="text-fg-subtle">—</span>}
+                  </td>
                   <td className="p-2">
                     <button
                       type="button"
